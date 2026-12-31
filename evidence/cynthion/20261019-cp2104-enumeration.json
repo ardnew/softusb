@@ -20,7 +20,7 @@
     "class": "vendor-specific",
     "assigned_address": 15
   },
-  "scope": "Authorized TARGET-C to TARGET-A power cycle; native OS enumeration only. No target interface claim, serial I/O, media access, driver detach, firmware update, or SoftUSB native backend.",
+  "scope": "Authorized TARGET-C to TARGET-A power cycle; native OS enumeration only. No target interface claim, serial I/O, media access, driver detach, firmware update, or softusb native backend.",
   "power_events": [
     {
       "event": "capture armed; TARGET-A off",

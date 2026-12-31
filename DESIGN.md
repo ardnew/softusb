@@ -1,25 +1,25 @@
-# SoftUSB design
+# softusb design
 
-SoftUSB lets you build USB 1.1 and 2.0 host and device adapters in Go.
+softusb lets you build USB 1.1 and 2.0 host and device adapters in Go.
 The core supplies USB protocol logic. Your adapter connects it to a controller or an OS USB API.
 
 ## Scope and ownership
 
-You can use SoftUSB on either side of the link. The host initiates transfers in both directions.
+You can use softusb on either side of the link. The host initiates transfers in both directions.
 The diagram shows a system where each adapter drives its controller without an OS.
 
 ```mermaid
 flowchart TB
     subgraph H["Host"]
         HA["Your application<br/>Choose interfaces and exchange data"]
-        HS["SoftUSB host core<br/>Descriptors, handles and transfers"]
+        HS["softusb host core<br/>Descriptors, handles and transfers"]
         HD["Your host adapter<br/>host.Driver and controller loop"]
         HC["USB host controller (UHC)<br/>and PHY"]
         HA --- HS --- HD --- HC
     end
     subgraph D["Device"]
         DA["Your application<br/>Define functions and supply data"]
-        DS["SoftUSB device core<br/>Descriptors, EP0 and class requests"]
+        DS["softusb device core<br/>Descriptors, EP0 and class requests"]
         DD["Your device adapter<br/>device.Hardware and controller loop"]
         DC["USB device controller (UDC)<br/>and PHY"]
         DA --- DS --- DD --- DC
@@ -31,7 +31,7 @@ flowchart TB
 ### Build an adapter
 
 - **Board:** [connect the controller](docs/CONTRACTS.md#controller-integration) to the core. Supply the driver for the controller and its physical interface (PHY).
-- **Host:** [implement `host.Driver`](docs/CONTRACTS.md#host-adapter) and report device and interface state to SoftUSB.
+- **Host:** [implement `host.Driver`](docs/CONTRACTS.md#host-adapter) and report device and interface state to softusb.
 - **Device:** [connect `device.Engine` to the UDC](docs/CONTRACTS.md#ep0-control-boundaries). Supply descriptors, request handlers and endpoint buffers.
 - **Class:** connect [class logic](docs/CONTRACTS.md#class-consumers) to your application and the endpoints it uses.
 

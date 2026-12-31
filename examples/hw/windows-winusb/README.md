@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Use this test to check native Windows device access through SoftUSB.
+Use this test to check native Windows device access through softusb.
 The test finds devices under one interface GUID.
 It opens and closes one selected device.
 It does not claim an interface or send bulk data.
@@ -22,7 +22,7 @@ It does not claim an interface or send bulk data.
 - The exact interface GUID for that device.
 - A USB data cable.
 - Git Bash and the [Go version required by the workspace](../../../go.work) or later on Windows.
-- A complete SoftUSB checkout on Windows.
+- A complete softusb checkout on Windows.
 
 A microcontroller with a dedicated vendor interface is a suitable test device.
 Its firmware must supply a correct USB identity and the required Windows interface information.
@@ -52,7 +52,7 @@ SSH provides computer access. It does not connect a remote USB device to Windows
 
 1. Install the required tools through their approved distribution channels.
 2. Open Git Bash on the Windows test host.
-3. Go to this guide's directory in the SoftUSB checkout.
+3. Go to this guide's directory in the softusb checkout.
 4. Run `bash run.bash`.
 5. Read the stated test scope.
 6. Confirm the start of the test.
@@ -66,7 +66,7 @@ SSH provides computer access. It does not connect a remote USB device to Windows
 14. Record any device or OS error.
 
 The script builds a native test program before device discovery.
-The Go command in this directory uses the SoftUSB Windows adapter.
+The Go command in this directory uses the softusb Windows adapter.
 The script downloads dependencies with `go mod tidy` and builds this command.
 It does not use WSL or a cross-compiled Linux test.
 

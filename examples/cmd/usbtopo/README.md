@@ -1,6 +1,6 @@
 # usbtopo
 
-Cross-platform, read-only USB topology viewer and descriptor compliance linter built on SoftUSB (`lsusb -t` / `lsusb -v` style). It never detaches kernel drivers or captures devices.
+Cross-platform, read-only USB topology viewer and descriptor compliance linter built on softusb (`lsusb -t` / `lsusb -v` style). It never detaches kernel drivers or captures devices.
 
 ## Install
 

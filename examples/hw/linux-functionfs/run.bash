@@ -10,7 +10,7 @@ for tool in go uname mktemp tee findmnt stat readlink id cat find wc; do
 done
 [[ $(uname -s) == Linux ]] || fail 'Run this script on the Linux device board.'
 dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
-[[ -f $dir/go.mod && -f $dir/../../../go.mod ]] || fail 'Use a complete SoftUSB checkout.'
+[[ -f $dir/go.mod && -f $dir/../../../go.mod ]] || fail 'Use a complete softusb checkout.'
 cd -- "$dir"
 export GOTOOLCHAIN=local GOWORK=off
 [[ $(go env GOHOSTOS) == linux && $(go env GOOS) == linux ]] || fail 'Use native Linux Go.'
@@ -83,7 +83,7 @@ printf '0x0200\n' >"$GADGET/bcdUSB"
 printf '0x0100\n' >"$GADGET/bcdDevice"
 printf 'full-speed\n' >"$GADGET/max_speed"
 mkdir "$GADGET/strings/0x409"
-printf 'SoftUSB\n' >"$GADGET/strings/0x409/manufacturer"
+printf 'softusb\n' >"$GADGET/strings/0x409/manufacturer"
 printf 'FunctionFS test\n' >"$GADGET/strings/0x409/product"
 printf '%s\n' "$NAME" >"$GADGET/strings/0x409/serialnumber"
 mkdir "$GADGET/configs/c.1"

@@ -118,7 +118,7 @@ bash run.bash
 These paths are examples from the current analysis host.
 Use the actual tool paths on another host.
 Do not add a `capture` subcommand or run `--test-cynthion`.
-The analyzer self-test is not evidence for SoftUSB interoperability.
+The analyzer self-test is not evidence for softusb interoperability.
 
 For an additional state read, use the same selected bus and device numbers:
 

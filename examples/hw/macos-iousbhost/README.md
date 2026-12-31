@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Use this test to build and execute the native SoftUSB macOS adapter.
+Use this test to build and execute the native softusb macOS adapter.
 The test lists device registry IDs.
 It opens one selected device and reads its active configuration information.
 It closes the device without an interface capture operation.
@@ -22,7 +22,7 @@ It closes the device without an interface capture operation.
 - A USB data cable.
 - The [Go version required by the workspace](../../../go.work) or later on macOS.
 - Apple developer tools with a macOS SDK and Clang.
-- A complete SoftUSB checkout on macOS.
+- A complete softusb checkout on macOS.
 
 Use a dedicated test device.
 Do not select a keyboard, storage device, or network device in use.
@@ -48,7 +48,7 @@ SSH provides computer access. It does not connect a remote USB device to macOS.
 1. Install the required tools through their approved distribution channels.
 2. Select the approved Apple developer tools installation.
 3. Open a terminal on the Mac.
-4. Go to this guide's directory in the SoftUSB checkout.
+4. Go to this guide's directory in the softusb checkout.
 5. Run `bash run.bash`.
 6. Read the stated test scope.
 7. Confirm the start of the test.
@@ -62,7 +62,7 @@ SSH provides computer access. It does not connect a remote USB device to macOS.
 15. Read the native result.
 16. Record the observed behavior.
 
-The Go command in this directory uses the SoftUSB macOS adapter.
+The Go command in this directory uses the softusb macOS adapter.
 The script downloads dependencies with `go mod tidy` and builds this command.
 It enables cgo only for the build command.
 It does not install system packages, change a device configuration, or capture an interface.

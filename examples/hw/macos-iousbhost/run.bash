@@ -13,7 +13,7 @@ os_version=$(sw_vers -productVersion)
 [[ ${os_version%%.*} =~ ^[0-9]+$ ]] || fail 'Read the macOS version before this test.'
 ((${os_version%%.*} >= 14)) || fail 'Use macOS 14 or later.'
 dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
-[[ -f $dir/go.mod && -f $dir/../../../go.mod ]] || fail 'Use a complete SoftUSB checkout.'
+[[ -f $dir/go.mod && -f $dir/../../../go.mod ]] || fail 'Use a complete softusb checkout.'
 cd -- "$dir"
 export GOTOOLCHAIN=local GOWORK=off
 [[ $(go env GOHOSTOS) == darwin && $(go env GOOS) == darwin ]] || fail 'Use native macOS Go.'

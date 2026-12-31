@@ -74,7 +74,7 @@ func run() error {
 	}
 	c.MaxPowerMA, c.Attributes = uint16(*power), 0x80
 	c.BCDUSB, c.BCDDevice, c.ConfigurationValue = 0x0200, 0x0100, 1
-	c.Manufacturer, c.Product, c.Serial, c.Configuration = "SoftUSB", "SoftUSB Gadget", "softusb", "FunctionFS"
+	c.Manufacturer, c.Product, c.Serial, c.Configuration = "softusb", "softusb Gadget", "softusb", "FunctionFS"
 	if _, err := gadget.New(c); err != nil {
 		return err
 	}

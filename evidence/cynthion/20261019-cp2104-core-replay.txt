@@ -11,5 +11,5 @@ vendor controls excluded: 2; native OS/backend I/O NOT exercised
 
 The partial nine-byte configuration read returned ShortBuffer. The complete image passed validation. Device, LANGID, and UTF-16 data passed codec round trips. Endpoint checks found vendor interface 0, bulk OUT 0x01, bulk IN 0x82, and 64-byte packet sizes.
 
-Limits: Replay is a software-model check with real captured input. It does not qualify native SoftUSB I/O, device response timing, or complete class behavior.
+Limits: Replay is a software-model check with real captured input. It does not qualify native softusb I/O, device response timing, or complete class behavior.
 Final observed analyzer state: 0xc6. Capture stopped. TARGET-A power off. Discharge on. CONTROL and AUX power sources off.

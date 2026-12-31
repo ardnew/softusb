@@ -192,7 +192,7 @@ The partial configuration read returned `ShortBuffer`; the complete descriptor i
 It replayed 14 standard controls through `device.Engine` and the existing virtual native owner.
 Replies matched the captured bytes, including three expected qualifier STALLs.
 Two vendor requests were excluded from engine replay.
-This replay tested the model, not a native SoftUSB transfer.
+This replay tested the model, not a native softusb transfer.
 
 ### Linux usbfs execution: 2026-10-19 UTC
 
@@ -370,7 +370,7 @@ go vet ./... ./adapters/linux/... ./adapters/windows/...
 
 ### Cynthion physical unplug with pending bulk IN
 
-On 2026-12-28, a race-enabled SoftUSB `usbfs` probe (Go 1.27.5, amd64 Linux `7.4.0-1-cachyos-bore-lto`, xHCI) verified a 65-byte echo from a Full Speed Facedancer device (`610b:4653`). A second bulk IN on `0x81` stayed pending for 250 ms without an OUT payload. The operator unplugged TARGET C while CONTROL stayed connected.
+On 2026-12-28, a race-enabled softusb `usbfs` probe (Go 1.27.5, amd64 Linux `7.4.0-1-cachyos-bore-lto`, xHCI) verified a 65-byte echo from a Full Speed Facedancer device (`610b:4653`). A second bulk IN on `0x81` stayed pending for 250 ms without an OUT payload. The operator unplugged TARGET C while CONTROL stayed connected.
 
 The host reaped exactly one completion: `Disconnected`, zero bytes, native `ESHUTDOWN` (`-108`), no caller cancellation. The session rejected new control work. The result and original buffer remained available after close.
 
@@ -382,8 +382,8 @@ This verifies Linux host removal for one pending Full Speed bulk IN, not wire-ad
 
 On 2026-12-28 the same Linux host ran a race-enabled `usbfs` probe against a Full Speed Facedancer 3.1.3 device on port `1-3`. Both vendor interfaces used 64-byte bulk endpoints. Interface 0 kept `0x01/0x81`; interface 1 switched between `0x02/0x82` (alternate 0) and `0x03/0x83` (alternate 1). Replies included the receiving interface, alternate, and endpoint before the original payload.
 
-- PyUSB/libusb held interface 0 while SoftUSB held interface 1. Each competing claim returned `EBUSY`. Both clients verified distinct 65-byte payloads before, during, and after a `0 → 1 → 0` cycle. A pending read blocked changes and release on its own interface.
-- After PyUSB released interface 0, SoftUSB claimed both interfaces in one session. An interface 0 read stayed pending across each change on interface 1 and its 31-byte exchange, then completed with the expected tagged 65-byte payload. Cancelling a read and releasing interface 1 also left an interface 0 read usable.
+- PyUSB/libusb held interface 0 while softusb held interface 1. Each competing claim returned `EBUSY`. Both clients verified distinct 65-byte payloads before, during, and after a `0 → 1 → 0` cycle. A pending read blocked changes and release on its own interface.
+- After PyUSB released interface 0, softusb claimed both interfaces in one session. An interface 0 read stayed pending across each change on interface 1 and its 31-byte exchange, then completed with the expected tagged 65-byte payload. Cancelling a read and releasing interface 1 also left an interface 0 read usable.
 - Sysfs and `GET_INTERFACE` agreed after all four changes. Old claims and both endpoint handles were stale even after returning to alternate 0. Inactive endpoints, a foreign endpoint, an undefined alternate, unclaimed interface control, and raw `SET_INTERFACE` were rejected.
 
 The [device-filtered usbmon trace](../evidence/cynthion/20261228-composite-usbmon.txt) records four successful `SET_INTERFACE` requests and 25 bulk submissions with matching completions, including one cancellation. No submission targeted an inactive endpoint. The trace omits payloads, timestamps, and kernel pointers. It shows host requests, not wire packets.
@@ -392,29 +392,29 @@ The fixture initialized endpoint toggles at configuration. This check used disti
 
 ### Cynthion interrupt and High Speed bulk
 
-On 2026-12-28, Linux xHCI on the same amd64 host enumerated the Facedancer vendor device (`610b:4653`) twice on port `1-3`. The kernel, SoftUSB `usbfs`, and PyUSB/libusb agreed on the TARGET C speed, independently of CONTROL. SoftUSB validated both live descriptor images. At High Speed both clients also read and checked the device qualifier and other-speed configuration.
+On 2026-12-28, Linux xHCI on the same amd64 host enumerated the Facedancer vendor device (`610b:4653`) twice on port `1-3`. The kernel, softusb `usbfs`, and PyUSB/libusb agreed on the TARGET C speed, independently of CONTROL. softusb validated both live descriptor images. At High Speed both clients also read and checked the device qualifier and other-speed configuration.
 
 | TARGET C and filtered host trace | Interrupt OUT `0x01` / IN `0x81` | Bulk OUT `0x02` / IN `0x82` | Exact bulk echoes per client (bytes) |
 | --- | --- | --- | --- |
 | [Full Speed, 12 Mb/s](../evidence/cynthion/20261228-fs-interrupt-bulk-usbmon.txt) | 64-byte packets, `bInterval=4`, 4 frames | 64-byte packets | 1, 63, 64, 65 |
 | [High Speed, 480 Mb/s](../evidence/cynthion/20261228-hs-interrupt-bulk-usbmon.txt) | 64-byte packets, `bInterval=6`, 32 microframes | 512-byte packets | 1, 63, 64, 65, 511, 512, 513, 1024, 1025, 4096 |
 
-At each speed PyUSB verified 1, 8, 31, 63, and 64-byte interrupt echoes. The race-enabled SoftUSB probe repeated those sizes three times with three IN reads queued, refilling each released buffer. Stopping the stream cancelled all three outstanding reads. Each returned zero bytes with native `-ENOENT`, was drained and released, and a subsequent 3-byte echo passed. Facedancer logged the 513-byte High Speed bulk write as 512 + 1 bytes and the 4096-byte write as eight 512-byte packets for each client.
+At each speed PyUSB verified 1, 8, 31, 63, and 64-byte interrupt echoes. The race-enabled softusb probe repeated those sizes three times with three IN reads queued, refilling each released buffer. Stopping the stream cancelled all three outstanding reads. Each returned zero bytes with native `-ENOENT`, was drained and released, and a subsequent 3-byte echo passed. Facedancer logged the 513-byte High Speed bulk write as 512 + 1 bytes and the 4096-byte write as eight 512-byte packets for each client.
 
 The device-filtered `usbmon` records show matching submissions and completions. Both interrupt intervals represent 4 ms; neither the descriptors nor these host records establish actual wire timing, missed service, or sustained throughput. This is Linux host evidence, not a High Speed FunctionFS test.
 
 ### Cynthion isochronous transfers
 
-On 2026-12-29 the same Linux xHCI host ran independent libusb and race-enabled SoftUSB `usbfs` clients against Cynthion r1.4 on TARGET C (`1-3`, `610b:4653`). A temporary LUNA 0.2.3 FPGA image stored four OUT packets and replayed them cyclically on IN. Interface 0 had no endpoints at alternate 0; alternate 1 enabled 64-byte ISO OUT `0x01` and IN `0x81`.
+On 2026-12-29 the same Linux xHCI host ran independent libusb and race-enabled softusb `usbfs` clients against Cynthion r1.4 on TARGET C (`1-3`, `610b:4653`). A temporary LUNA 0.2.3 FPGA image stored four OUT packets and replayed them cyclically on IN. Interface 0 had no endpoints at alternate 0; alternate 1 enabled 64-byte ISO OUT `0x01` and IN `0x81`.
 
 | Filtered host trace | `bInterval` | Host interval |
 | --- | --- | --- |
 | [Full Speed, 12 Mb/s](../evidence/cynthion/20261229-fs-iso-usbmon.txt) | 1 | 1 frame (1 ms) |
 | [High Speed, 480 Mb/s](../evidence/cynthion/20261229-hs-iso-usbmon.txt) | 4 | 8 microframes (1 ms) |
 
-At each speed the [two clients](../evidence/cynthion/20261229-iso-clients.txt) sent distinct payloads in packets of 7, 32, 13 and 64 bytes. Both verified all 116 bytes at IN offsets 0, 64, 128 and 192. SoftUSB also checked that unused bytes in each slot retained their sentinel values.
+At each speed the [two clients](../evidence/cynthion/20261229-iso-clients.txt) sent distinct payloads in packets of 7, 32, 13 and 64 bytes. Both verified all 116 bytes at IN offsets 0, 64, 128 and 192. softusb also checked that unused bytes in each slot retained their sentinel values.
 
-SoftUSB queued three four-packet IN requests, verified five completions and refilled each released buffer. On stop, the remaining three requests completed out of scheduled frame order. Each returned `Cancelled` (`-ENOENT`), zero bytes and four `IOFailure` packet results (`-EXDEV`), not proof of missed service. All eight requests retired and all three buffers were released before switching to alternate 0. The old OUT handle was stale; after reselecting alternate 1, fresh payloads passed in both directions. A mismatched total and a 65-byte packet were rejected before submission.
+softusb queued three four-packet IN requests, verified five completions and refilled each released buffer. On stop, the remaining three requests completed out of scheduled frame order. Each returned `Cancelled` (`-ENOENT`), zero bytes and four `IOFailure` packet results (`-EXDEV`), not proof of missed service. All eight requests retired and all three buffers were released before switching to alternate 0. The old OUT handle was stale; after reselecting alternate 1, fresh payloads passed in both directions. A mismatched total and a 65-byte packet were rejected before submission.
 
 Each trace contains 14 ISO submissions and 14 completions across both clients, with no reported capture drops. ISO records show URB `status:interval:start_frame:error_count`, packet count, each `status:offset:length`, and total bytes. Only completions report outcomes. The traces omit payloads, timestamps and kernel pointers. They do not establish wire timing, sustained service, high-bandwidth transactions or FunctionFS support.
 
@@ -436,7 +436,7 @@ No other device interface, driver binding, configuration, alternate, sysfs polic
 | Successful data and refill | First ready result contained 8 analyzer-event bytes; consumer Release submitted a replacement; all four requests drained | Demonstrates real buffer reuse, not ISO timing or target class data |
 | Stream totals | 3,007 retained requests and 3,007 observed completions; 3,005 non-OK cancellation results | Zero normalized misses does not prove uninterrupted bus service |
 | Linux power APIs | Initial WaitForResume returned; allow/forbid file-vote ioctls succeeded with a second active vote held | No physical suspend or remote wake was induced; sysfs power/control remained on |
-| Final analyzer state | 0xc6 through SoftUSB and independent PyUSB readback; capture stopped; VBUS sources off; discharge/power-control enable preserved | No electrical current measurement or new target-link capture |
+| Final analyzer state | 0xc6 through softusb and independent PyUSB readback; capture stopped; VBUS sources off; discharge/power-control enable preserved | No electrical current measurement or new target-link capture |
 | Core and portable checks | Race tests and vet passed for core/Linux/Windows/Darwin helper packages; root golangci-lint reported zero issues | Native Windows/macOS code did not execute |
 | Runnable models | Control 50 checks and virtual 56 checks passed, each with zero allocations over 1,000 measured cycles | Simulation only |
 | Cross-builds | Linux core/adapter arm64, Windows core/adapter amd64/arm64, and macOS portable core amd64/arm64 compiled | Test binaries used -exec=/bin/true, not foreign execution |
@@ -546,16 +546,16 @@ The board rebooted after a kernel panic. The stock gadget returned; no test gadg
 
 A Raspberry Pi Zero W Rev 1.1 running Raspberry Pi OS Lite (`6.18.65+rpt-rpi-v6`, ARMv6) used the `20980000.usb` DWC2 controller in peripheral mode. The amd64 Linux host (`7.4.0-1-cachyos-bore-lto`) supplied power and data over the board's USB port; a separate GPIO UART carried the console. The FunctionFS package tests passed natively on the board.
 
-The `1209:0001` test gadget enumerated at Full Speed (12 Mb/s) with one vendor interface and 64-byte bulk endpoints OUT `0x01` and IN `0x81`. The SoftUSB `usbfs` and independent PyUSB clients each verified byte-for-byte echoes of 1, 31, 63, 65, and 512 bytes. Configfs reported the controller configured at Full Speed before unbind. The function exited successfully, the owned gadget and mount were removed, and the host dropped the device.
+The `1209:0001` test gadget enumerated at Full Speed (12 Mb/s) with one vendor interface and 64-byte bulk endpoints OUT `0x01` and IN `0x81`. The softusb `usbfs` and independent PyUSB clients each verified byte-for-byte echoes of 1, 31, 63, 65, and 512 bytes. Configfs reported the controller configured at Full Speed before unbind. The function exited successfully, the owned gadget and mount were removed, and the host dropped the device.
 
 This verifies physical Full Speed vendor bulk and software-driven detach, not cable removal with pending host requests, High Speed, class functions, or periodic I/O.
 
 ### Linux `dummy_hcd` loopback
 
 On amd64 Linux `7.3.9-1-cachyos-bore-lto` with Go 1.27.5, a configfs FunctionFS vendor-bulk gadget enumerated on the `dummy_hcd` virtual controller at Full Speed (12 Mb/s).
-The SoftUSB `usbfs` adapter read the 18-byte device descriptor, cancelled a pending IN request through discard/reap, and rejected an old endpoint after reopen.
+The softusb `usbfs` adapter read the 18-byte device descriptor, cancelled a pending IN request through discard/reap, and rejected an old endpoint after reopen.
 The assigned bulk endpoints were OUT `0x02` and IN `0x81`.
-SoftUSB and the independent PyUSB/libusb client each checked complete echoes of 1, 31, 63, 65, and 512 bytes.
+softusb and the independent PyUSB/libusb client each checked complete echoes of 1, 31, 63, 65, and 512 bytes.
 
 With an IN request still pending, unbinding retired that request with zero reported bytes and native `EPROTO` (`-71`).
 The host session then reported disconnection; the result stayed readable after close.

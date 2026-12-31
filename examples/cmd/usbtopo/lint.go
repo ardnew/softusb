@@ -68,7 +68,7 @@ func isSuperSpeed(n *Node) bool {
 	return n.Speed == 0 && n.Device != nil && n.Device.USB >= 0x0300
 }
 
-// LintNode validates n's device and configuration descriptors using SoftUSB's
+// LintNode validates n's device and configuration descriptors using softusb's
 // usb package rules plus SuperSpeed and basic class-specific checks.
 func LintNode(n *Node) []LintFinding {
 	findings := append([]LintFinding(nil), n.Lint...)

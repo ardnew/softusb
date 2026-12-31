@@ -75,7 +75,7 @@ func startDummyGadget(t *testing.T) *dummyGadget {
 		ConfigurationValue: 1,
 		Attributes:         0x80,
 		MaxPowerMA:         100,
-		Manufacturer:       "SoftUSB",
+		Manufacturer:       "softusb",
 		Product:            "Dummy FunctionFS echo",
 		Serial:             name,
 		Configuration:      "Vendor bulk echo",

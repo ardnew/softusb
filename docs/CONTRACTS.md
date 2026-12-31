@@ -22,7 +22,7 @@ Native and simulator adapters import the core; the core does not import them.
 Do not create empty modules.
 Keep local workspace replacements out of published module files.
 Hardware command modules are local checkout examples, not published libraries.
-Their relative replacements permit isolated `go mod tidy` without fetching unpublished SoftUSB versions.
+Their relative replacements permit isolated `go mod tidy` without fetching unpublished softusb versions.
 Use the workspace replacement for the unpublished core requirement `v0.0.0`.
 
 ### Source and publication
@@ -49,7 +49,7 @@ Use the `usb` codecs for SETUP packets and descriptors. Your adapter drives cont
 
 ```mermaid
 flowchart TB
-    A["Your application"] -->|"Submit or Cancel"| R["SoftUSB host.Runtime"]
+    A["Your application"] -->|"Submit or Cancel"| R["softusb host.Runtime"]
     R -->|"Check endpoint"| S["host.State"]
     R -->|"Reserve storage"| P["usb.Pool"]
     R -->|"Driver calls"| D["Your host.Driver"]
@@ -89,7 +89,7 @@ In this example, the application selects alternate setting 1 on interface 1.
 ```mermaid
 flowchart TB
     C["Active configuration"] --- A["Interface 0<br/>OS driver"]
-    C --- B["Interface 1<br/>Your SoftUSB claim"]
+    C --- B["Interface 1<br/>Your softusb claim"]
     B -.-> X["Alternate 0<br/>Inactive"]
     B --> Y["Alternate 1<br/>Active"]
     Y --> O["Bulk OUT 0x03"]
@@ -225,7 +225,7 @@ This path reads a bulk IN endpoint in the active alternate setting.
 ```mermaid
 sequenceDiagram
     participant A as Your program
-    participant S as SoftUSB Linux adapter
+    participant S as softusb Linux adapter
     participant K as Linux usbfs
     A->>S: Host.Open(device, limits)
     S->>K: Open node and confirm identity
@@ -547,7 +547,7 @@ The [control example](../examples/control/main.go) uses a [simulated controller]
 
 ```mermaid
 flowchart TB
-    O["Your controller loop"] -->|"Setup, Ready, Complete"| E["SoftUSB device.Engine"]
+    O["Your controller loop"] -->|"Setup, Ready, Complete"| E["softusb device.Engine"]
     E -->|"Next returns a packet and token"| O
     E -->|"Class and vendor requests"| H["Your device.Handler"]
     E -->|"Address, activation and halt actions"| W["Your device.Hardware"]
@@ -618,7 +618,7 @@ It calls the class directly. In a device function, the endpoint loop connects th
 ```mermaid
 sequenceDiagram
     participant L as Your endpoint loop
-    participant H as SoftUSB class.HID
+    participant H as softusb class.HID
     participant A as Your keyboard
     L->>H: ReadInterruptIn(now, packet)
     H->>A: ReadReport

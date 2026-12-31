@@ -1,5 +1,5 @@
 // Command usbtopo prints a cross-platform USB device topology tree (similar to
-// lsusb -t) using SoftUSB's read-only host discovery on Linux, macOS, and Windows.
+// lsusb -t) using softusb's read-only host discovery on Linux, macOS, and Windows.
 package main
 
 import (

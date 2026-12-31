@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the selected SoftUSB FunctionFS vendor bulk function."""
+"""Check the selected softusb FunctionFS vendor bulk function."""
 
 import argparse
 

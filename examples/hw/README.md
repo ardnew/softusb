@@ -4,7 +4,7 @@ Each directory contains an independent Go module and a complete test procedure.
 Run each guide on the computer stated in its README.
 No guide connects USB through SSH.
 
-The Linux, Windows, and macOS modules contain commands that use the SoftUSB adapters.
+The Linux, Windows, and macOS modules contain commands that use the softusb adapters.
 Cynthion has a tools-only module for its analyzer guide.
 Python remains only in the independent host client and analyzer checks.
 
@@ -19,7 +19,7 @@ Python remains only in the independent host client and analyzer checks.
 
 1. Select one guide.
 2. Read its equipment, scope, and warning sections.
-3. Put a complete SoftUSB checkout on each computer that runs an example.
+3. Put a complete softusb checkout on each computer that runs an example.
 4. Use separate network access for SSH.
 5. Select the exact physical test device and USB port.
 6. Run `bash run.bash` in the selected directory.
@@ -31,7 +31,7 @@ The build programs use a new directory under `TMPDIR`, or the system temporary d
 If that directory prohibits execution, select an approved executable directory with `TMPDIR`.
 The scripts run `go mod tidy` in their own module before the first prompt.
 This downloads the pinned Go dependencies.
-The command modules use relative replacements to select SoftUSB from this checkout.
+The command modules use relative replacements to select softusb from this checkout.
 
 The guides require a working terminal.
 They do not install system packages, flash firmware, replace drivers, or change remote computer settings.

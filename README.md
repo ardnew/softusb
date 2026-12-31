@@ -1,22 +1,29 @@
-# SoftUSB
+# softusb
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/ardnew/softusb.svg)](https://pkg.go.dev/github.com/ardnew/softusb)
 
-Portable, zero-dependency Go USB 2.0 protocol-stack core (host, device, and class layers) with optional OS and simulator adapters. 
+Portable, zero-dependency Go USB 2.0 protocol-stack core (host, device, and class layers) with optional OS and simulator adapters.
 
-Transfers are natively asynchronous under a single-owner, bounded-pool (`usb.Pool`) model — submit multiple non-blocking transfers (or pipeline with `host.Stream`), cancel explicitly, and reap completions via `Drain`/`Wait` without hidden blocking or driver detachment. 
+Transfers are natively asynchronous under a single-owner, bounded-pool (`usb.Pool`) model — submit multiple non-blocking transfers (or pipeline with `host.Stream`), cancel explicitly, and reap completions via `Drain`/`Wait` without hidden blocking or driver detachment.
 
 See [Go Reference](https://pkg.go.dev/github.com/ardnew/softusb) for API documentation.
 
 ## Packages
 
-| Package                                     | Purpose                                                                                             |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `usb`                                       | Wire types, descriptor codecs/validators, strings, and bounded transfer pool.                       |
-| `host`                                      | Managed host state, attachment generations, and streaming runtime.                                  |
-| `device`                                    | Single-owner EP0 and packet-driven device protocol engine.                                          |
-| `class`, `class/bot`, `class/scsi`          | HID, CDC-ACM, Mass Storage Bulk-Only Transport, and SCSI helpers.                                   |
-| `adapters/{linux,darwin,windows,simulator}` | Reference host/device adapters (`usbfs`, FunctionFS, `IOUSBHost`, WinUSB, deterministic simulator). |
+| Package                     | Purpose                                                                       |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| `usb`                       | Wire types, descriptor codecs/validators, strings, and bounded transfer pool. |
+| `host`                      | Managed host state, attachment generations, and streaming runtime.            |
+| `device`                    | Single-owner EP0 and packet-driven device protocol engine.                    |
+| `class`                     | HID and CDC-ACM class descriptors, control handlers, and data helpers.        |
+| `class/bot`                 | Mass Storage Bulk-Only Transport (BOT) client and device helpers.             |
+| `class/scsi`                | SCSI command codecs, sense data, and media helpers.                           |
+| `adapters/linux`            | Linux `usbfs` managed-host adapter.                                           |
+| `adapters/linux/functionfs` | Linux FunctionFS device-side adapter.                                         |
+| `adapters/linux/gadget`     | Linux configfs gadget and FunctionFS deployment helpers.                      |
+| `adapters/darwin`           | macOS `IOUSBHost` managed-host adapter.                                       |
+| `adapters/windows`          | Windows WinUSB managed-host adapter.                                          |
+| `adapters/simulator`        | Deterministic USB host/device simulator adapter.                              |
 
 ## Examples
 
@@ -33,15 +40,11 @@ See [Go Reference](https://pkg.go.dev/github.com/ardnew/softusb) for API documen
 | [serial](examples/serial/main.go)                             | CDC-ACM virtual serial device example.                                                    |
 | [virtual](examples/virtual/main.go)                           | Portable-core qualification harness.                                                      |
 
-## Documentation
+## softusb vs. libusb
 
-[DESIGN.md](DESIGN.md) · [Contracts](docs/CONTRACTS.md) · [Platforms](docs/PLATFORMS.md) · [Compliance](docs/COMPLIANCE.md)
+softusb is a Go-native alternative to `libusb` for USB 2.0 host projects, with additional device-side, class, and simulator layers.
 
-## SoftUSB vs. libusb
-
-SoftUSB is a Go-native alternative to `libusb` for USB 2.0 host projects, with additional device-side, class, and simulator layers.
-
-| Area                | SoftUSB                                                                                         | libusb                                             |
+| Area                | softusb                                                                                         | libusb                                             |
 | ------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | **Runtime / deps**  | Pure Go on Linux (`usbfs`) & Windows (`WinUSB`); thin cgo to macOS `IOUSBHost.framework`        | C library (`libusb-1.0`) + cgo bindings            |
 | **Scope**           | USB 2.0 host, **device** (`device`, FunctionFS), class codecs (HID/CDC/BOT/SCSI), and simulator | USB 2.0/3.x host transfers only                    |

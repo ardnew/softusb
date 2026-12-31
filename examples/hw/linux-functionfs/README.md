@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Use a Linux device board to execute SoftUSB's native FunctionFS function.
+Use a Linux device board to execute softusb's native FunctionFS function.
 Use a separate Linux host to send and receive known data.
 This guide checks a Full Speed vendor bulk function.
 It does not advertise HID, CDC, or mass storage.
@@ -28,11 +28,11 @@ It does not advertise HID, CDC, or mass storage.
 - A separate Linux USB host with PyUSB, libusb and `lsusb`.
 - The [Go version required by the workspace](../../../go.work) or later on both computers.
 - Bash and Linux filesystem tools on the board.
-- A complete SoftUSB checkout on the board and the independent host.
+- A complete softusb checkout on the board and the independent host.
 - Approved VID/PID values and a verified board power arrangement.
 - Separate Ethernet or Wi-Fi access to the board.
 
-The Go command in this directory uses the SoftUSB FunctionFS adapter.
+The Go command in this directory uses the softusb FunctionFS adapter.
 Each script downloads its Go dependencies with `go mod tidy`.
 
 The Pi 5 uses its USB-C device-mode connection, not a USB-A host port.
@@ -64,7 +64,7 @@ The guide forces Full Speed. It does not qualify High Speed or USB Power Deliver
 flowchart LR
     H[Independent Linux USB host] --> A[Cynthion analyzer path]
     A --> D[Linux board device-mode port]
-    D --> F[SoftUSB FunctionFS function]
+    D --> F[softusb FunctionFS function]
     C[Linux analysis computer] -. CONTROL .-> A
     N[Ethernet or Wi-Fi] -. SSH .-> D
 ```
@@ -148,7 +148,7 @@ Do not bypass a failed check.
 
 ### 3. Execute the independent transfer test
 
-1. Locate the SoftUSB checkout on the independent Linux host.
+1. Locate the softusb checkout on the independent Linux host.
 2. Open terminal C on that host.
 3. Go to the example directory.
 4. Run `bash host.bash`.
@@ -218,7 +218,7 @@ Retain the board log, host log, selected identities, approved operations, and an
 A successful echo verifies only the tested Full Speed vendor bulk path.
 It does not establish HID, CDC, storage, ISO timing, suspend, or Windows/macOS compatibility.
 It is not proof of USB electrical compliance.
-The independent PyUSB client does not qualify the SoftUSB host adapter.
+The independent PyUSB client does not qualify the softusb host adapter.
 
 Logs can contain private device identifiers. Review them before distribution.
 Neither script uploads evidence.

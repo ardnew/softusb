@@ -13,7 +13,7 @@ python=${PYTHON:-python3}
 command -v "$python" >/dev/null 2>&1 || fail 'Select a Python interpreter with PYTHON.'
 "$python" -c 'import usb.core' || fail 'Install PyUSB and its native libusb backend.'
 dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
-[[ -f $dir/go.mod && -f $dir/../../../go.mod ]] || fail 'Use a complete SoftUSB checkout.'
+[[ -f $dir/go.mod && -f $dir/../../../go.mod ]] || fail 'Use a complete softusb checkout.'
 cd -- "$dir"
 export GOTOOLCHAIN=local GOWORK=off
 go mod tidy
