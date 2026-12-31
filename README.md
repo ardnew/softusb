@@ -2,7 +2,11 @@
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/ardnew/softusb.svg)](https://pkg.go.dev/github.com/ardnew/softusb)
 
-Portable, zero-dependency Go USB 2.0 protocol-stack core (host, device, and class layers) with optional OS and simulator adapters. Transfers are natively asynchronous under a single-owner, bounded-pool (`usb.Pool`) model — submit multiple non-blocking transfers (or pipeline with `host.Stream`), cancel explicitly, and reap completions via `Drain`/`Wait` without hidden blocking or driver detachment. See [Go Reference](https://pkg.go.dev/github.com/ardnew/softusb) for API documentation.
+Portable, zero-dependency Go USB 2.0 protocol-stack core (host, device, and class layers) with optional OS and simulator adapters. 
+
+Transfers are natively asynchronous under a single-owner, bounded-pool (`usb.Pool`) model — submit multiple non-blocking transfers (or pipeline with `host.Stream`), cancel explicitly, and reap completions via `Drain`/`Wait` without hidden blocking or driver detachment. 
+
+See [Go Reference](https://pkg.go.dev/github.com/ardnew/softusb) for API documentation.
 
 ## Packages
 
