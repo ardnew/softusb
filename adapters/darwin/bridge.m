@@ -1,5 +1,7 @@
 #import <Foundation/Foundation.h>
+#import <IOKit/IOCFPlugIn.h>
 #import <IOKit/IOKitLib.h>
+#import <IOKit/usb/IOUSBLib.h>
 #import <IOKit/usb/USB.h>
 #import <IOUSBHost/IOUSBHost.h>
 #import <IOUSBHost/IOUSBHostDevice.h>
@@ -214,43 +216,47 @@ int32_t softusb_inspect_config(uint64_t registry_id, uint8_t index,
     softusb_set_cause(cause, kIOReturnNoDevice);
     return kIOReturnNoDevice;
   }
-  @autoreleasepool {
-    NSError *error = nil;
-    IOUSBHostDevice *dev =
-        [[IOUSBHostDevice alloc] initWithIOService:service
-                                           options:IOUSBHostObjectInitOptionsNone
-                                             queue:nil
-                                             error:&error
-                                   interestHandler:nil];
-    IOObjectRelease(service);
-    if (dev == nil) {
-      int32_t status =
-          error != nil ? (int32_t)error.code : (int32_t)kIOReturnError;
-      softusb_set_cause(cause, status);
-      return status;
-    }
-    const IOUSBConfigurationDescriptor *cfg =
-        [dev configurationDescriptorWithIndex:index error:&error];
-    if (cfg == NULL) {
-      int32_t status =
-          error != nil ? (int32_t)error.code : (int32_t)kIOReturnNotFound;
-      [dev destroy];
-      softusb_set_cause(cause, status);
-      return status;
-    }
-    size_t total = (size_t)cfg->wTotalLength;
-    *length = total;
-    if (descriptor != NULL && capacity >= total) {
-      memcpy(descriptor, cfg, total);
-    } else if (descriptor != NULL) {
-      [dev destroy];
-      softusb_set_cause(cause, kIOReturnNoSpace);
-      return kIOReturnNoSpace;
-    }
-    [dev destroy];
-    softusb_set_cause(cause, kIOReturnSuccess);
-    return kIOReturnSuccess;
+  IOCFPlugInInterface **plugIn = NULL;
+  SInt32 score = 0;
+  kern_return_t kr = IOCreatePlugInInterfaceForService(
+      service, kIOUSBDeviceUserClientTypeID, kIOCFPlugInInterfaceID, &plugIn,
+      &score);
+  IOObjectRelease(service);
+  if (kr != KERN_SUCCESS || plugIn == NULL) {
+    int32_t status =
+        kr != KERN_SUCCESS ? (int32_t)kr : (int32_t)kIOReturnError;
+    softusb_set_cause(cause, status);
+    return status;
   }
+  IOUSBDeviceInterface **dev = NULL;
+  HRESULT hr = (*plugIn)->QueryInterface(
+      plugIn, CFUUIDGetUUIDBytes(kIOUSBDeviceInterfaceID), (LPVOID *)&dev);
+  IODestroyPlugInInterface(plugIn);
+  if (hr != S_OK || dev == NULL) {
+    softusb_set_cause(cause, kIOReturnUnsupported);
+    return kIOReturnUnsupported;
+  }
+  IOUSBConfigurationDescriptorPtr cfg = NULL;
+  IOReturn ret = (*dev)->GetConfigurationDescriptorPtr(dev, index, &cfg);
+  if (ret != kIOReturnSuccess || cfg == NULL) {
+    (*dev)->Release(dev);
+    int32_t status =
+        ret != kIOReturnSuccess ? (int32_t)ret : (int32_t)kIOReturnNotFound;
+    softusb_set_cause(cause, status);
+    return status;
+  }
+  size_t total = (size_t)USBToHostWord(cfg->wTotalLength);
+  *length = total;
+  if (descriptor != NULL && capacity >= total) {
+    memcpy(descriptor, cfg, total);
+  } else if (descriptor != NULL) {
+    (*dev)->Release(dev);
+    softusb_set_cause(cause, kIOReturnNoSpace);
+    return kIOReturnNoSpace;
+  }
+  (*dev)->Release(dev);
+  softusb_set_cause(cause, kIOReturnSuccess);
+  return kIOReturnSuccess;
 }
 
 int32_t softusb_enumerate(uint64_t *ids, size_t capacity, size_t *count,

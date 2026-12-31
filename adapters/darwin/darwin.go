@@ -285,7 +285,7 @@ func (h *Host) Inspect(id DeviceID) (DeviceSummary, error) {
 }
 
 // InspectConfig reads one kernel-cached configuration descriptor by zero-based
-// index using a temporary non-capturing IOUSBHostDevice handle.
+// index without opening or capturing the device (works on hubs and bound devices).
 func (h *Host) InspectConfig(id DeviceID, index uint8) ([]byte, error) {
 	if h == nil || h.closed {
 		return nil, errors.New("darwin: host is closed")
