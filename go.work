@@ -1,0 +1,18 @@
+go 1.27.3
+
+use (
+	.
+	./adapters/darwin
+	./adapters/linux
+	./adapters/simulator
+	./adapters/windows
+	./examples/cmd/usbtopo
+	./examples/hw/cynthion
+	./examples/hw/linux-functionfs
+	./examples/hw/macos-iousbhost
+	./examples/hw/windows-winusb
+	./internal/tools
+)
+
+// Resolve the unpublished core requirement when tooling loads the full graph.
+replace github.com/ardnew/softusb v0.0.0 => .

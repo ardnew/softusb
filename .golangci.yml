@@ -1,0 +1,30 @@
+version: "2"
+
+formatters:
+  enable:
+    - gci
+    - gofumpt
+    - golines
+  settings:
+    golines:
+      chain-split-dots: true
+      max-len: 80
+      shorten-comments: true
+  exclusions:
+    generated: lax
+
+linters:
+  exclusions:
+    generated: lax
+
+# output:
+#   path-prefix: github.com/ardnew/softusb
+
+run:
+  allow-parallel-runners: true
+  allow-serial-runners: true
+  build-tags: []
+  enable-build-vcs: true
+  go: "1.27.3"
+  timeout: "0"
+  relative-path-mode: gomod

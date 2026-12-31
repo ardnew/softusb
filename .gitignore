@@ -1,0 +1,14 @@
+*
+
+# -- whitelist --
+
+!.gitignore
+
+!README.md
+!LICENSE
+
+!*.go
+!go.sum
+!go.mod
+
+!*/

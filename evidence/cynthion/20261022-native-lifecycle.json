@@ -1,0 +1,577 @@
+{
+  "wire": {
+    "capture": "20261022-cp2104-lifecycle.pcapng",
+    "sha256": "94ef47264004d71d768fac5010201a0ed79d08ba8a2c1d18029f393074c23f64",
+    "bytes": 49724,
+    "blocks": {
+      "0xa0d0d0a": 1,
+      "0x1": 1,
+      "0x40000bad": 26,
+      "0x6": 1324,
+      "0x5": 1
+    },
+    "packet_records": 1324,
+    "event_records": 26,
+    "event_counts": {
+      "1": 1,
+      "12": 9,
+      "18": 8,
+      "25": 6,
+      "28": 2
+    },
+    "events": [
+      {
+        "time_ns": 119942005633,
+        "code": 18
+      },
+      {
+        "time_ns": 119945005616,
+        "code": 28
+      },
+      {
+        "time_ns": 120048300633,
+        "code": 12
+      },
+      {
+        "time_ns": 120048303150,
+        "code": 25
+      },
+      {
+        "time_ns": 120119050066,
+        "code": 18
+      },
+      {
+        "time_ns": 120250105450,
+        "code": 12
+      },
+      {
+        "time_ns": 120250107966,
+        "code": 25
+      },
+      {
+        "time_ns": 120320855033,
+        "code": 18
+      },
+      {
+        "time_ns": 120708084283,
+        "code": 12
+      },
+      {
+        "time_ns": 120708085366,
+        "code": 18
+      },
+      {
+        "time_ns": 120708766900,
+        "code": 12
+      },
+      {
+        "time_ns": 120708769416,
+        "code": 25
+      },
+      {
+        "time_ns": 120708772066,
+        "code": 12
+      },
+      {
+        "time_ns": 120848722716,
+        "code": 18
+      },
+      {
+        "time_ns": 120851722700,
+        "code": 28
+      },
+      {
+        "time_ns": 120953331800,
+        "code": 12
+      },
+      {
+        "time_ns": 120953334316,
+        "code": 25
+      },
+      {
+        "time_ns": 121024048133,
+        "code": 18
+      },
+      {
+        "time_ns": 121154185133,
+        "code": 12
+      },
+      {
+        "time_ns": 121154187650,
+        "code": 25
+      },
+      {
+        "time_ns": 121224917133,
+        "code": 18
+      },
+      {
+        "time_ns": 121598165366,
+        "code": 18
+      },
+      {
+        "time_ns": 121598852416,
+        "code": 12
+      },
+      {
+        "time_ns": 121598854933,
+        "code": 25
+      },
+      {
+        "time_ns": 121598863633,
+        "code": 12
+      },
+      {
+        "time_ns": 121950686366,
+        "code": 1
+      }
+    ],
+    "interfaces": [
+      {
+        "linktype": 288,
+        "snaplen": 65535,
+        "options": [
+          {
+            "code": 9,
+            "hex": "09",
+            "text": null
+          },
+          {
+            "code": 3,
+            "hex": "43796e7468696f6e2055534220416e616c797a6572",
+            "text": "Cynthion USB Analyzer"
+          },
+          {
+            "code": 15,
+            "hex": "43796e7468696f6e2072312e34",
+            "text": "Cynthion r1.4"
+          },
+          {
+            "code": 12,
+            "hex": "55534220416e616c797a65722076312e31",
+            "text": "USB Analyzer v1.1"
+          }
+        ]
+      }
+    ],
+    "statistics": [
+      {
+        "time_ns": 1792704028807106300,
+        "options": [
+          {
+            "code": 2,
+            "value": 1792703906612925000
+          },
+          {
+            "code": 3,
+            "value": 1792704028807106300
+          },
+          {
+            "code": 5,
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "reported_dropped_packets": 0,
+    "pid_counts": {
+      "0xa5": 1024,
+      "0x2d": 36,
+      "0xc3": 40,
+      "0xd2": 96,
+      "0x69": 40,
+      "0x4b": 56,
+      "0xe1": 26,
+      "0x1e": 6
+    },
+    "invalid_pid_packet_indices": [],
+    "bad_data_crc_packet_indices": [],
+    "device_descriptor_controls": [
+      {
+        "address": 0,
+        "requested": 64,
+        "bytes": 18,
+        "data_hex": "1201000200000040c41060ea000101020301",
+        "setup_time_ns": 120248875733,
+        "status_time_ns": 120250046350,
+        "setup_packet_index": 129,
+        "data_status": "IN DATA then OUT DATA1 ZLP, ACK observed"
+      },
+      {
+        "address": 19,
+        "requested": 18,
+        "bytes": 18,
+        "data_hex": "1201000200000040c41060ea000101020301",
+        "setup_time_ns": 120488418183,
+        "status_time_ns": 120490068283,
+        "setup_packet_index": 314,
+        "data_status": "IN DATA then OUT DATA1 ZLP, ACK observed"
+      },
+      {
+        "address": 19,
+        "requested": 18,
+        "bytes": 18,
+        "data_hex": "1201000200000040c41060ea000101020301",
+        "setup_time_ns": 120685741100,
+        "status_time_ns": 120687084466,
+        "setup_packet_index": 628,
+        "data_status": "IN DATA then OUT DATA1 ZLP, ACK observed"
+      },
+      {
+        "address": 19,
+        "requested": 18,
+        "bytes": 18,
+        "data_hex": "1201000200000040c41060ea000101020301",
+        "setup_time_ns": 120696134850,
+        "status_time_ns": 120698085316,
+        "setup_packet_index": 648,
+        "data_status": "IN DATA then OUT DATA1 ZLP, ACK observed"
+      },
+      {
+        "address": 0,
+        "requested": 64,
+        "bytes": 18,
+        "data_hex": "1201000200000040c41060ea000101020301",
+        "setup_time_ns": 121152897083,
+        "status_time_ns": 121154127600,
+        "setup_packet_index": 798,
+        "data_status": "IN DATA then OUT DATA1 ZLP, ACK observed"
+      },
+      {
+        "address": 20,
+        "requested": 18,
+        "bytes": 18,
+        "data_hex": "1201000200000040c41060ea000101020301",
+        "setup_time_ns": 121391499433,
+        "status_time_ns": 121393149483,
+        "setup_packet_index": 982,
+        "data_status": "IN DATA then OUT DATA1 ZLP, ACK observed"
+      },
+      {
+        "address": 20,
+        "requested": 18,
+        "bytes": 18,
+        "data_hex": "1201000200000040c41060ea000101020301",
+        "setup_time_ns": 121572942233,
+        "status_time_ns": 121574164166,
+        "setup_packet_index": 1280,
+        "data_status": "IN DATA then OUT DATA1 ZLP, ACK observed"
+      },
+      {
+        "address": 20,
+        "requested": 18,
+        "bytes": 18,
+        "data_hex": "1201000200000040c41060ea000101020301",
+        "setup_time_ns": 121589518716,
+        "status_time_ns": 121591165566,
+        "setup_packet_index": 1306,
+        "data_status": "IN DATA then OUT DATA1 ZLP, ACK observed"
+      }
+    ],
+    "configuration_controls": [
+      {
+        "address": 19,
+        "requested": 9,
+        "bytes": 9,
+        "data_hex": "090220000101008032",
+        "setup_time_ns": 120573027966,
+        "status_time_ns": 120574075566,
+        "setup_packet_index": 422,
+        "data_status": "IN DATA then OUT DATA1 ZLP, ACK observed"
+      },
+      {
+        "address": 19,
+        "requested": 32,
+        "bytes": 32,
+        "data_hex": "0902200001010080320904000002ff0000020705010240000007058202400000",
+        "setup_time_ns": 120575075666,
+        "status_time_ns": 120577075716,
+        "setup_packet_index": 434,
+        "data_status": "IN DATA then OUT DATA1 ZLP, ACK observed"
+      },
+      {
+        "address": 20,
+        "requested": 9,
+        "bytes": 9,
+        "data_hex": "090220000101008032",
+        "setup_time_ns": 121475868300,
+        "status_time_ns": 121477156766,
+        "setup_packet_index": 1090,
+        "data_status": "IN DATA then OUT DATA1 ZLP, ACK observed"
+      },
+      {
+        "address": 20,
+        "requested": 32,
+        "bytes": 32,
+        "data_hex": "0902200001010080320904000002ff0000020705010240000007058202400000",
+        "setup_time_ns": 121478156866,
+        "status_time_ns": 121480156966,
+        "setup_packet_index": 1102,
+        "data_status": "IN DATA then OUT DATA1 ZLP, ACK observed"
+      }
+    ],
+    "limits": [
+      "Passive wire observations do not identify individual software callers.",
+      "Root-hub full-speed topology only; external high-speed hub and low-speed capture unqualified.",
+      "No target serial payload or accepted endpoint request was submitted by the project client."
+    ]
+  },
+  "native_capture_run": {
+    "capture": "20261022-cp2104-lifecycle.pcapng",
+    "scope": "CP2104 normal OS enumeration and reconnect; standard descriptor reads; failed busy claim only; no serial payload, detach, reset, configuration change, or firmware; capture armed separately in Packetry",
+    "power_events": [
+      {
+        "utc": "2026-10-22T21:20:26.695278+00:00",
+        "monotonic_ns": 349786760620097,
+        "on": true,
+        "previous": "0xc7",
+        "state": "0x8f"
+      },
+      {
+        "utc": "2026-10-22T21:20:27.464335+00:00",
+        "monotonic_ns": 349787529676401,
+        "on": false,
+        "previous": "0x8f",
+        "state": "0xc7"
+      },
+      {
+        "utc": "2026-10-22T21:20:27.602374+00:00",
+        "monotonic_ns": 349787667722716,
+        "on": true,
+        "previous": "0xc7",
+        "state": "0x8f"
+      },
+      {
+        "utc": "2026-10-22T21:20:28.354464+00:00",
+        "monotonic_ns": 349788419809085,
+        "on": false,
+        "previous": "0x8f",
+        "state": "0xc7"
+      }
+    ],
+    "initial_analyzer_state": "0xc7",
+    "first_attachment": {
+      "bus": 1,
+      "address": 18,
+      "system_path": "/sys/bus/usb/devices/1-3",
+      "speed": "12",
+      "driver": "cp210x",
+      "upstream": [
+        {
+          "port": "usb1",
+          "speed": "480"
+        }
+      ]
+    },
+    "serial_before": [
+      {
+        "device": "/dev/ttyUSB0",
+        "vid": 4292,
+        "pid": 60000,
+        "location": "1-3"
+      }
+    ],
+    "nusb_before": "nusb 0.2.1: selected 001:018 descriptor identity matched, 18 bytes\nnusb: native interface busy; no detach; device control remained usable\n",
+    "second_attachment": {
+      "bus": 1,
+      "address": 19,
+      "system_path": "/sys/bus/usb/devices/1-3",
+      "speed": "12",
+      "driver": "cp210x",
+      "upstream": [
+        {
+          "port": "usb1",
+          "speed": "480"
+        }
+      ]
+    },
+    "serial_after": [
+      {
+        "device": "/dev/ttyUSB0",
+        "vid": 4292,
+        "pid": 60000,
+        "location": "1-3"
+      }
+    ],
+    "go_lifecycle": [
+      "same owner: duplicate attachment rejected busy",
+      "descriptor: 001:018 10c4:ea60 bytes=18",
+      "descriptor: 001:015 1d50:615b bytes=18",
+      "two attachments: independent descriptor I/O",
+      "installed owner: native claim rejected EBUSY; no detach",
+      "REMOVE: disconnect the selected device, then send newline",
+      "descriptor: 001:015 1d50:615b bytes=18",
+      "peer: descriptor I/O remains usable after selected removal",
+      "removed owner: disconnected; new work rejected",
+      "RECONNECT: reconnect on the selected physical port, then send newline",
+      "port reuse: 001:018 -> 001:019; old discovery snapshot rejected",
+      "descriptor: 001:019 10c4:ea60 bytes=18",
+      "descriptor: 001:015 1d50:615b bytes=18",
+      "peer: descriptor I/O remains usable after selected reopen",
+      "reopen: generation=1 -> 3; retained result released after close; selected I/O usable"
+    ],
+    "nusb_after": "nusb 0.2.1: selected 001:019 descriptor identity matched, 18 bytes\nnusb: native interface busy; no detach; device control remained usable\n",
+    "final_analyzer_state": "0xc7"
+  },
+  "prior_native_run": {
+    "capture": null,
+    "scope": "CP2104 normal OS enumeration and reconnect; standard descriptor reads; failed busy claim only; no serial payload, detach, reset, configuration change, firmware, or capture enable",
+    "power_events": [
+      {
+        "utc": "2026-10-22T21:14:07.537731+00:00",
+        "monotonic_ns": 349407603072154,
+        "on": true,
+        "previous": "0xc6",
+        "state": "0x8e"
+      },
+      {
+        "utc": "2026-10-22T21:14:08.320823+00:00",
+        "monotonic_ns": 349408386176168,
+        "on": false,
+        "previous": "0x8e",
+        "state": "0xc6"
+      },
+      {
+        "utc": "2026-10-22T21:14:08.458816+00:00",
+        "monotonic_ns": 349408524160173,
+        "on": true,
+        "previous": "0xc6",
+        "state": "0x8e"
+      },
+      {
+        "utc": "2026-10-22T21:14:09.214864+00:00",
+        "monotonic_ns": 349409280213155,
+        "on": false,
+        "previous": "0x8e",
+        "state": "0xc6"
+      }
+    ],
+    "initial_analyzer_state": "0xc6",
+    "first_attachment": {
+      "bus": 1,
+      "address": 16,
+      "system_path": "/sys/bus/usb/devices/1-3",
+      "speed": "12",
+      "driver": "cp210x",
+      "upstream": [
+        {
+          "port": "usb1",
+          "speed": "480"
+        }
+      ]
+    },
+    "serial_before": [
+      {
+        "device": "/dev/ttyUSB0",
+        "vid": 4292,
+        "pid": 60000,
+        "location": "1-3"
+      }
+    ],
+    "nusb_before": "nusb 0.2.1: selected 001:016 descriptor identity matched, 18 bytes\nnusb: native interface busy; no detach; device control remained usable\n",
+    "second_attachment": {
+      "bus": 1,
+      "address": 17,
+      "system_path": "/sys/bus/usb/devices/1-3",
+      "speed": "12",
+      "driver": "cp210x",
+      "upstream": [
+        {
+          "port": "usb1",
+          "speed": "480"
+        }
+      ]
+    },
+    "serial_after": [
+      {
+        "device": "/dev/ttyUSB0",
+        "vid": 4292,
+        "pid": 60000,
+        "location": "1-3"
+      }
+    ],
+    "go_lifecycle": [
+      "same owner: duplicate attachment rejected busy",
+      "descriptor: 001:016 10c4:ea60 bytes=18",
+      "descriptor: 001:015 1d50:615b bytes=18",
+      "two attachments: independent descriptor I/O",
+      "installed owner: native claim rejected EBUSY; no detach",
+      "REMOVE: disconnect the selected device, then send newline",
+      "descriptor: 001:015 1d50:615b bytes=18",
+      "peer: descriptor I/O remains usable after selected removal",
+      "removed owner: disconnected; new work rejected",
+      "RECONNECT: reconnect on the selected physical port, then send newline",
+      "port reuse: 001:016 -> 001:017; old discovery snapshot rejected",
+      "descriptor: 001:017 10c4:ea60 bytes=18",
+      "descriptor: 001:015 1d50:615b bytes=18",
+      "peer: descriptor I/O remains usable after selected reopen",
+      "reopen: fresh generation; retained result released after close; selected I/O usable"
+    ],
+    "nusb_after": "nusb 0.2.1: selected 001:017 descriptor identity matched, 18 bytes\nnusb: native interface busy; no detach; device control remained usable\n",
+    "final_analyzer_state": "0xc6"
+  },
+  "independent_analyzer_clients": {
+    "pyusb_busy_errno": 16,
+    "pyusb_descriptor_bytes": 18,
+    "nusb_while_owned": "nusb 0.2.1: selected 001:015 descriptor identity matched, 18 bytes\nnusb: native interface busy; no detach; device control remained usable\n",
+    "owner_release": "OWNER_RELEASED",
+    "nusb_after_release": "nusb 0.2.1: selected 001:015 descriptor identity matched, 18 bytes\nnusb: selected interface claimed and released after prior owner release\n"
+  },
+  "analyzer_lifecycle": {
+    "node": "001:015",
+    "interface": 0,
+    "in_endpoint": "0x81",
+    "observed_generation_before": 1,
+    "observed_generation_after": 4,
+    "results": [
+      "same Host duplicate attachment rejected usb.Busy",
+      "competing native interface claim rejected EBUSY",
+      "descriptor I/O usable while selected interface owned",
+      "explicit release admitted competitor",
+      "released endpoint rejected usb.Stale before native I/O",
+      "reopen rejected prior endpoint; retained descriptor result survived close"
+    ]
+  },
+  "permission": {
+    "mechanism": "Child-process Landlock WRITE_FILE restriction and no_new_privs; no device ownership, mode, group, or system policy change",
+    "observed_errno": 13,
+    "output": "permission: native open denied: permission denied; no permission changes",
+    "limit": "Process-sandbox EACCES, not a fresh-user DAC/group installation test"
+  },
+  "address_namespaces": {
+    "native": "Linux sysfs/usbfs devnum; bus-local node locator",
+    "wire": "USB token address",
+    "capture_run_pairs": [
+      {
+        "native_device_number": 18,
+        "wire_address": 19
+      },
+      {
+        "native_device_number": 19,
+        "wire_address": 20
+      }
+    ],
+    "correlation": "Ordered power cycles, selected physical port, and descriptor fingerprint; not per-call tags",
+    "source": "Linux v6.12 drivers/usb/core/devio.c proc_conninfo_ex returns udev->devnum"
+  },
+  "initial_analyzer_ep0_observation": {
+    "status": "STALL",
+    "native_cause": -32,
+    "description": "An initial Go standard descriptor request failed before independent PyUSB comparison. Independent PyUSB and subsequent Go/nusb reads succeeded without a source change or retry/reset workaround.",
+    "root_cause": "Undetermined; this control-host event is not in the target-link capture"
+  },
+  "final_hardware_state": {
+    "analyzer_state": "0xc6",
+    "target_power": "off",
+    "capture": "stopped",
+    "cp2104_present": false
+  },
+  "qualification_limits": [
+    "CP2104 is vendor-specific; installed cp210x and pyserial metadata are not CDC/HID/BOT data-path qualification.",
+    "Idle removal with a retained completed result; accepted endpoint requests were not physically unplugged.",
+    "Native port and tty node reuse observed; native USB device-number and wire-address reuse were not forced.",
+    "No nonzero alternate transitions or unrelated composite payload exercised.",
+    "FS root-port target, not an external HS hub/TT or LS capture.",
+    "No Windows/macOS runtime or FunctionFS/UDC qualification.",
+    "Initial analyzer EP0 STALL remains unexplained."
+  ]
+}

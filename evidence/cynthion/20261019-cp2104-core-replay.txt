@@ -1,0 +1,15 @@
+Capture: 20261019-cp2104-enumeration.pcapng
+SHA256: cd0384a9d7180cbc7850089cb1fa255a6eab0b49a68a8abb2c647173c1b6b346
+Host: Linux 7.2.11-1-cachyos-bore-lto, amd64
+Compilers: Go 1.27.0 and Go 1.22.12
+Method: A temporary Go program decoded the retained control records with the root usb package. It assembled a descriptor image and replayed standard requests through device.Engine and internal/sim.ControlPeer. The temporary program was removed after execution.
+
+Observed output on both compilers:
+captured wire: 16 SETUP round trips, 2 device descriptors, 1 complete configuration, 5 string/LANGID replies: PASS
+portable EP0 replay: 14 standard controls, 3 expected STALLs, byte-exact replies: PASS
+vendor controls excluded: 2; native OS/backend I/O NOT exercised
+
+The partial nine-byte configuration read returned ShortBuffer. The complete image passed validation. Device, LANGID, and UTF-16 data passed codec round trips. Endpoint checks found vendor interface 0, bulk OUT 0x01, bulk IN 0x82, and 64-byte packet sizes.
+
+Limits: Replay is a software-model check with real captured input. It does not qualify native SoftUSB I/O, device response timing, or complete class behavior.
+Final observed analyzer state: 0xc6. Capture stopped. TARGET-A power off. Discharge on. CONTROL and AUX power sources off.
