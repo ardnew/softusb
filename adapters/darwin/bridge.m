@@ -218,7 +218,7 @@ int32_t softusb_inspect_config(uint64_t registry_id, uint8_t index,
     NSError *error = nil;
     IOUSBHostDevice *dev =
         [[IOUSBHostDevice alloc] initWithIOService:service
-                                           options:IOUSBHostObjectInitOptionNone
+                                           options:IOUSBHostObjectInitOptionsNone
                                              queue:nil
                                              error:&error
                                    interestHandler:nil];
@@ -471,7 +471,7 @@ SoftUSBInterface *softusb_interface_open(SoftUSBSession *opaque, uint8_t number,
     }
     CFDictionarySetValue(
         matching,
-        (__bridge const void *)IOUSBHostInterfacePropertyKeyInterfaceNumber,
+        (__bridge const void *)IOUSBHostMatchingPropertyKeyInterfaceNumber,
         numberValue);
     CFDictionarySetValue(
         matching,
@@ -681,7 +681,7 @@ SoftUSBRequest *softusb_request_create(SoftUSBSession *opaque,
                                        uint64_t callback_id, int64_t *cause) {
   @autoreleasepool {
     if (opaque == NULL || buffer_length > NSUIntegerMax ||
-        max_frames > (NSUIntegerMax / sizeof(IOUSBHostIsochronousFrame))) {
+        (NSUInteger)max_frames > (NSUIntegerMax / sizeof(IOUSBHostIsochronousFrame))) {
       softusb_set_cause(cause, kIOReturnBadArgument);
       return NULL;
     }

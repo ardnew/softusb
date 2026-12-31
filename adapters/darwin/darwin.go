@@ -1575,11 +1575,11 @@ func (s *Session) clearCause() { s.lastCause, s.hasCause = 0, false }
 
 func speedFromNative(value uint32) (usb.Speed, bool) {
 	switch value {
-	case 1:
-		return usb.Low, true
-	case 2:
+	case 1: // kIOUSBHostConnectionSpeedFull
 		return usb.Full, true
-	case 3:
+	case 2: // kIOUSBHostConnectionSpeedLow
+		return usb.Low, true
+	case 3: // kIOUSBHostConnectionSpeedHigh
 		return usb.High, true
 	default:
 		return 0, false

@@ -68,17 +68,17 @@ func collectNodes(verbose bool) ([]Node, error) {
 
 func darwinSpeedLabel(native uint8) string {
 	switch native {
-	case 1:
-		return "1.5M"
-	case 2:
+	case 1: // kIOUSBHostConnectionSpeedFull
 		return "12M"
-	case 3:
+	case 2: // kIOUSBHostConnectionSpeedLow
+		return "1.5M"
+	case 3: // kIOUSBHostConnectionSpeedHigh
 		return "480M"
-	case 4:
+	case 4: // kIOUSBHostConnectionSpeedSuper
 		return "5000M"
-	case 5:
+	case 5: // kIOUSBHostConnectionSpeedSuperPlus
 		return "10000M"
-	case 6:
+	case 6: // kIOUSBHostConnectionSpeedSuperPlusBy2
 		return "20000M"
 	default:
 		return ""
