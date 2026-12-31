@@ -44,7 +44,7 @@ usbtopo -v -json
 | --- | --- | --- | --- |
 | **Linux** | `adapters/linux.Discover()` + `/sys/bus/usb/devices` | `1.5M`–`20000M` | Reads cached sysfs `descriptors`, strings, and interface `driver` symlinks unprivileged. |
 | **Windows** | `adapters/windows.DiscoverHubDevices()` (`IOCTL_USB_GET_NODE_INFORMATION`, `EX`, `EX_V2`) | `1.5M`, `12M`, `480M`, `5000M`, `10000M+` | Fetches cached config and UTF-16 string descriptors from hub ports without WinUSB or admin rights; emits `usb-lint [WARN]` if a hub refuses configs. |
-| **macOS** | `adapters/darwin` IOKit registry (`locationID`, device properties, strings) + non-capturing `InspectConfig` | `1.5M`–`20000M` | Device descriptor and strings always read from IOKit; devices held exclusively by a kernel driver skip config descriptors and emit `usb-lint [WARN]`. |
+| **macOS** | `adapters/darwin` IOKit registry (`locationID`, device properties, strings) + non-exclusive `InspectConfig` (`IOUSBDeviceInterface`) | `1.5M`–`20000M` | Reads cached device, string, and configuration descriptors (including hubs and driver-bound devices) without opening or capturing the device. |
 
 ## Tests
 
