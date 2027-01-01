@@ -10,6 +10,11 @@ const (
 	DescriptorDeviceQualifier         uint8 = 6
 	DescriptorOtherSpeedConfiguration uint8 = 7
 	DescriptorInterfaceAssociation    uint8 = 11
+	DescriptorBOS                     uint8 = 15
+	DescriptorDeviceCapability        uint8 = 16
+
+	// Device capability types inside a BOS descriptor.
+	CapabilityPlatform uint8 = 5
 )
 
 // Descriptor is a borrowed raw descriptor. Raw aliases the input buffer and is

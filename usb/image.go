@@ -18,6 +18,7 @@ type Image struct {
 	Configurations [][]byte
 	Qualifier      []byte
 	OtherSpeed     [][]byte
+	BOS            []byte
 	Languages      []byte
 	Strings        []LocalizedString
 }
@@ -97,6 +98,14 @@ func (i Image) Validate() Code {
 		}
 	} else if len(i.OtherSpeed) != 0 {
 		return Malformed
+	}
+	if len(i.BOS) != 0 {
+		if d.USB < 0x0201 {
+			return Malformed
+		}
+		if c = ValidateBOS(i.BOS); c != OK {
+			return c
+		}
 	}
 	var ids [126]uint16
 	count := 0

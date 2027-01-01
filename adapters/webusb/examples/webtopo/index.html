@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>webtopo — softusb WebUSB Inspector</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    .controls { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
+    input, button { font: inherit; padding: 0.45rem 0.75rem; }
+    .card { border: 1px solid #8884; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .card h2 { margin-top: 0; font-size: 1.1rem; }
+    pre { overflow-x: auto; padding: 0.75rem; border-radius: 6px; background: #8881; }
+    .muted { opacity: 0.75; }
+    .badge { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 4px; font-size: 0.85em; font-weight: 600; }
+    .badge.ok { background: #1a7f3722; color: #1a7f37; }
+    .badge.info { background: #0969da22; color: #0969da; }
+    .badge.warn { background: #9a670022; color: #9a6700; }
+    .badge.error { background: #cf222e22; color: #cf222e; }
+  </style>
+</head>
+<body>
+  <h1>webtopo</h1>
+  <p class="muted">In-browser USB descriptor inspector, BOS/WebUSB/MS OS 2.0 decoder, and compliance linter powered by <code>softusb</code>.</p>
+  <div class="controls">
+    <label for="vid">Vendor ID (optional hex):</label>
+    <input id="vid" type="text" placeholder="e.g. 1209" size="10">
+    <button id="pair" type="button">Pair &amp; Inspect</button>
+  </div>
+  <p id="status">Loading WebAssembly…</p>
+  <div id="report"></div>
+  <script src="wasm_exec.js"></script>
+  <script>
+    const go = new Go();
+    WebAssembly.instantiateStreaming(fetch("webtopo.wasm"), go.importObject)
+      .then(({ instance }) => go.run(instance));
+  </script>
+</body>
+</html>

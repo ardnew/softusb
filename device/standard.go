@@ -252,6 +252,12 @@ func (e *Engine) getDescriptor(s usb.Setup, rec uint8, now uint64) usb.Code {
 			return usb.Stall
 		}
 		b = e.image.Qualifier
+	case usb.DescriptorBOS:
+		if rec != recipientDevice || index != 0 || s.Index != 0 ||
+			len(e.image.BOS) == 0 {
+			return usb.Stall
+		}
+		b = e.image.BOS
 	default:
 		if rec == recipientInterface &&
 			(typ == usb.DescriptorInterface || typ == 0x21 || typ == 0x22) &&

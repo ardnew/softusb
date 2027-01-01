@@ -589,3 +589,7 @@ rmdir "$tmp"
 Without `SOFTUSB_TEST_DUMMY_HCD=1` the test skips before accessing USB resources.
 With opt-in, missing prerequisites or an occupied dummy UDC are failures.
 The test uses only its own gadget and FunctionFS mount, leaves module provisioning to the operator, and does not require Python or physical USB devices.
+
+## WebUSB
+
+Build the `adapters/webusb` package with `GOOS=js GOARCH=wasm` using Go or TinyGo. Browser support is Chromium-only. Device pairing through `RequestDevice` requires a secure context and a user gesture. Browsers block access to protected interface classes. `PowerCapabilities` is unsupported; `PeriodicCapabilities` supports Interrupt and Isochronous `IsoASAP`. `Driver.Cancel` returns `usb.Unsupported`.

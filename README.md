@@ -23,6 +23,7 @@ See [Go Reference](https://pkg.go.dev/github.com/ardnew/softusb) for API documen
 | `adapters/linux/gadget`     | Linux configfs gadget and FunctionFS deployment helpers.                      |
 | `adapters/darwin`           | macOS `IOUSBHost` managed-host adapter.                                       |
 | `adapters/windows`          | Windows WinUSB managed-host adapter.                                          |
+| `adapters/webusb`           | Chromium WebUSB managed-host adapter.                                         |
 | `adapters/simulator`        | Deterministic USB host/device simulator adapter.                              |
 
 ## Examples
@@ -30,6 +31,7 @@ See [Go Reference](https://pkg.go.dev/github.com/ardnew/softusb) for API documen
 | Example                                                       | Description                                                                               |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | [cmd/usbtopo](examples/cmd/usbtopo/README.md)                 | Cross-platform read-only USB topology tree (`lsusb -t` / `-v`) and descriptor linter.     |
+| [webtopo](adapters/webusb/examples/webtopo/README.md)         | Browser WebUSB descriptor inspector, BOS/WebUSB/MS OS 2.0 decoder, and compliance linter. |
 | [hw](examples/hw/README.md)                                   | Hardware verification harnesses overview.                                                 |
 | [hw/cynthion](examples/hw/cynthion/README.md)                 | Physical Linux host tests against Cynthion / Facedancer and volatile LUNA ISO bitstreams. |
 | [hw/linux-functionfs](examples/hw/linux-functionfs/README.md) | Linux FunctionFS USB device-side example and host test.                                   |

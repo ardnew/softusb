@@ -5,6 +5,7 @@ use (
 	./adapters/darwin
 	./adapters/linux
 	./adapters/simulator
+	./adapters/webusb
 	./adapters/windows
 	./examples/cmd/usbtopo
 	./examples/hw/cynthion
