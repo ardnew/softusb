@@ -12,9 +12,10 @@ const (
 	DataOut
 )
 
-// Plan is the command's intended direction and relevant data length,
-// independent
-// of the host's [CBW] expectation. Prepare must not read, write, or flush media.
+// Plan is the command's intended direction and relevant data length, independent
+// of the host's [CBW] expectation.
+//
+// Prepare must not read, write, or flush media.
 type Plan struct {
 	Direction Direction
 	Bytes     uint64
@@ -29,11 +30,15 @@ const (
 )
 
 // Commands has one sequential owner. Prepare decodes a CDB and reserves command
-// state. An unsupported command returns a no-data plan and a pending [Failed]
-// status/sense, not a USB stall or transport failure. Read/Write preserve
-// partial progress. Finish commits supported no-data actions and returns
-// command status;
-// Abort ends transport ownership without clearing media state, sense, or HALT.
+// state.
+//
+// An unsupported command returns a no-data plan and a pending [Failed]
+// status/sense, not a USB stall or transport failure.
+//
+// Read/Write preserve partial progress. Finish commits supported no-data actions
+// and returns command status. Abort ends transport ownership without clearing
+// media state, sense, or HALT.
+//
 // Buffers and CDBs are borrowed only during calls, never retained.
 type Commands interface {
 	Prepare(lun uint8, cdb []byte) (Plan, usb.Code)

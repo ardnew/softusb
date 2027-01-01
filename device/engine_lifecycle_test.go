@@ -140,10 +140,19 @@ func TestFaultedEngineDeadlineDoesNotClearFaultOrOutstanding(t *testing.T) {
 	h.abortCode = usb.OK
 	if c = e.Poll(50001); c != usb.OK ||
 		e.Snapshot().Stage != Faulted || !e.outstanding {
-		t.Fatalf("expired faulted deadline: code=%v snapshot=%+v outstanding=%v",
-			c, e.Snapshot(), e.outstanding)
+		t.Fatalf(
+			"expired faulted deadline: code=%v snapshot=%+v outstanding=%v",
+			c,
+			e.Snapshot(),
+			e.outstanding,
+		)
 	}
-	if c = e.Complete(packet.Token, usb.IOFailure, 0, 50002); c != usb.IOFailure ||
+	if c = e.Complete(
+		packet.Token,
+		usb.IOFailure,
+		0,
+		50002,
+	); c != usb.IOFailure ||
 		e.Snapshot().Stage != Faulted {
 		t.Fatalf("completion after deadline: code=%v snapshot=%+v",
 			c, e.Snapshot())

@@ -77,10 +77,13 @@ type Stream struct {
 }
 
 // Init copies buffer descriptors into slots, borrowing only each buffer's
-// length
-// (not its spare capacity). No two borrowed byte ranges may overlap. Storage is
-// reusable only after Stop and complete drain, including consumer-held buffers.
-// Ticket generations survive reinitialization; statistics start a new interval.
+// length (not its spare capacity).
+// No two borrowed byte ranges may overlap.
+//
+// Storage is reusable only after Stop and complete drain, including
+// consumer-held buffers.
+// Ticket generations survive reinitialization.
+// Statistics start a new interval.
 func (s *Stream) Init(
 	pool *usb.Pool,
 	slots []StreamSlot,

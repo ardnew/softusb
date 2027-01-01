@@ -141,7 +141,9 @@ func (c WebUSBPlatformCapability) MarshalTo(dst []byte) Code {
 
 // DecodeWebUSBPlatformCapability decodes a 24-byte WebUSB Platform Capability
 // descriptor from src.
-func DecodeWebUSBPlatformCapability(src []byte) (WebUSBPlatformCapability, Code) {
+func DecodeWebUSBPlatformCapability(
+	src []byte,
+) (WebUSBPlatformCapability, Code) {
 	if c := checkDescriptor(src, 24, DescriptorDeviceCapability); c != OK {
 		return WebUSBPlatformCapability{}, c
 	}
@@ -164,7 +166,8 @@ func DecodeWebUSBPlatformCapability(src []byte) (WebUSBPlatformCapability, Code)
 // must be valid UTF-8 without the scheme prefix (unless scheme is
 // [WebUSBSchemeEmpty]).
 func EncodeWebUSBURL(dst []byte, scheme uint8, url string) (int, Code) {
-	if scheme != WebUSBSchemeHTTP && scheme != WebUSBSchemeHTTPS && scheme != WebUSBSchemeEmpty {
+	if scheme != WebUSBSchemeHTTP && scheme != WebUSBSchemeHTTPS &&
+		scheme != WebUSBSchemeEmpty {
 		return 0, Malformed
 	}
 	if !utf8.ValidString(url) {
@@ -191,7 +194,8 @@ func DecodeWebUSBURL(src []byte) (uint8, string, Code) {
 	}
 	n := int(src[0])
 	scheme := src[2]
-	if scheme != WebUSBSchemeHTTP && scheme != WebUSBSchemeHTTPS && scheme != WebUSBSchemeEmpty {
+	if scheme != WebUSBSchemeHTTP && scheme != WebUSBSchemeHTTPS &&
+		scheme != WebUSBSchemeEmpty {
 		return 0, "", Malformed
 	}
 	raw := src[3:n]

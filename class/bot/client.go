@@ -2,11 +2,12 @@ package bot
 
 import "github.com/ardnew/softusb/usb"
 
-// Link performs complete synchronous bulk transfers, returning only after
-// native
+// Link performs complete synchronous bulk transfers, returning only after native
 // retirement and handback. Result preserves partial bytes/status/cause; Code is
-// admission/owner failure. Reset is the class reset, not a physical bus reset.
-// ClearHalt performs the native pipe clear including toggle restart.
+// admission/owner failure.
+//
+// Reset is the class reset, not a physical bus reset. ClearHalt performs the
+// native pipe clear including toggle restart.
 type Link interface {
 	Transfer(Direction, []byte) (usb.Result, usb.Code)
 	Reset() usb.Code
@@ -23,9 +24,11 @@ type CommandResult struct {
 
 // Client is a sequential BOT host, independent of Device and command decoding.
 // [Failed] command status is a valid transport result; inspect CSW.Status. A
-// [PhaseError] result includes completed Reset [Recovery], or a non-OK Code if that
-// recovery failed. No SCSI command, hidden media write, or automatic retry is
-// invented here. Caller payloads are borrowed only for Execute.
+// [PhaseError] result includes completed Reset [Recovery], or a non-OK Code if
+// that recovery failed.
+//
+// No SCSI command, hidden media write, or automatic retry is invented here.
+// Caller payloads are borrowed only for Execute.
 type Client struct {
 	link          Link
 	maxLUN        uint8

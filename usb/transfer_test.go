@@ -251,7 +251,9 @@ func TestPoolJointReservationAndUndrainedResultExhaustion(t *testing.T) {
 	}
 }
 
-func TestPoolPacketRangesRefillOutOfOrderWithoutOverwritingResults(t *testing.T) {
+func TestPoolPacketRangesRefillOutOfOrderWithoutOverwritingResults(
+	t *testing.T,
+) {
 	var p Pool
 	initTestPool(
 		t,

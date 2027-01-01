@@ -21,7 +21,12 @@ func TestMSOS20WinUSBAndBOSIntegration(t *testing.T) {
 	}
 
 	var fnSubset [300]byte
-	fnLen, c := MarshalMSOS20FunctionSubset(fnSubset[:], 0, compat[:], prop[:propLen])
+	fnLen, c := MarshalMSOS20FunctionSubset(
+		fnSubset[:],
+		0,
+		compat[:],
+		prop[:propLen],
+	)
 	if c != OK {
 		t.Fatalf("MarshalMSOS20FunctionSubset: %v", c)
 	}
@@ -37,7 +42,9 @@ func TestMSOS20WinUSBAndBOSIntegration(t *testing.T) {
 
 	// Build a BOS containing both WebUSB + MS OS 2.0 platform capabilities.
 	var webCap [24]byte
-	if c := (WebUSBPlatformCapability{VendorCode: 0x21, LandingPage: 1}).MarshalTo(webCap[:]); c != OK {
+	if c := (WebUSBPlatformCapability{VendorCode: 0x21, LandingPage: 1}).MarshalTo(
+		webCap[:],
+	); c != OK {
 		t.Fatalf("WebUSBPlatformCapability: %v", c)
 	}
 	var msCap [28]byte
@@ -51,7 +58,12 @@ func TestMSOS20WinUSBAndBOSIntegration(t *testing.T) {
 	}
 	gotMS, c := DecodeMSOS20PlatformCapability(msCap[:])
 	if c != OK || gotMS != wantMS {
-		t.Fatalf("DecodeMSOS20PlatformCapability = (%+v, %v), want (%+v, OK)", gotMS, c, wantMS)
+		t.Fatalf(
+			"DecodeMSOS20PlatformCapability = (%+v, %v), want (%+v, OK)",
+			gotMS,
+			c,
+			wantMS,
+		)
 	}
 
 	var bos [64]byte
@@ -83,7 +95,9 @@ func TestMSOS20ValidationRejectsMalformed(t *testing.T) {
 	}
 	// Wrong UUID in platform capability.
 	var msCap [28]byte
-	_ = (MSOS20PlatformCapability{DescriptorSetLength: uint16(n), VendorCode: 1}).MarshalTo(msCap[:])
+	_ = (MSOS20PlatformCapability{DescriptorSetLength: uint16(n), VendorCode: 1}).MarshalTo(
+		msCap[:],
+	)
 	msCap[10] ^= 0xff
 	if _, c := DecodeMSOS20PlatformCapability(msCap[:]); c != Malformed {
 		t.Fatalf("bad UUID = %v, want Malformed", c)

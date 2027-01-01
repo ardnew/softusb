@@ -57,8 +57,9 @@ const (
 	actionModeSelect
 )
 
-// Device implements [bot.Commands]. One Device has one sequential command owner;
-// its backing [Media] objects must remain valid for the Device's lifetime.
+// Device implements [bot.Commands]. One Device has one sequential command owner.
+//
+// Its backing [Media] objects must remain valid for the Device's lifetime.
 type Device struct {
 	vendor   [8]byte
 	product  [16]byte

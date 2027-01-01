@@ -44,9 +44,8 @@ const (
 	MessageError
 )
 
-// Frame borrows its payload from the [Decoder] that returned it. Consume it
-// before
-// calling Decoder.Next again.
+// Frame borrows its payload from the [Decoder] that returned it.
+// Consume it before calling Decoder.Next again.
 type Frame struct {
 	Type     MessageType
 	Sequence uint64

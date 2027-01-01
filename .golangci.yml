@@ -9,7 +9,7 @@ formatters:
     golines:
       chain-split-dots: true
       max-len: 80
-      shorten-comments: true
+      shorten-comments: false
   exclusions:
     generated: lax
 
@@ -17,8 +17,8 @@ linters:
   exclusions:
     generated: lax
 
-# output:
-#   path-prefix: github.com/ardnew/softusb
+output:
+  path-prefix: github.com/ardnew/softusb
 
 run:
   allow-parallel-runners: true

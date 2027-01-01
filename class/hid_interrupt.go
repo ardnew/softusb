@@ -7,11 +7,12 @@ import (
 	"github.com/ardnew/softusb/usb"
 )
 
-// ReadInterruptIn serves one input report from a host-polled interrupt
-// endpoint. A false ready result means every report is unchanged and still
-// inside its idle
-// interval. The report payload buffer in Reports stores the last transmitted
-// payload; dst and consumer storage are borrowed only for this call.
+// ReadInterruptIn serves one input report from a host-polled interrupt endpoint.
+// A false ready result means every report is unchanged and still inside its idle
+// interval.
+//
+// The report payload buffer in Reports stores the last transmitted payload.
+// dst and consumer storage are borrowed only for this call.
 func (h *HID) ReadInterruptIn(
 	now time.Time,
 	dst []byte,

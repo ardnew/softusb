@@ -7,7 +7,8 @@ import (
 
 // Microsoft OS 2.0 descriptor constants.
 const (
-	// MSOS20Windows81 is the minimum Windows version (Windows 8.1) for MS OS 2.0.
+	// MSOS20Windows81 is the minimum Windows version (Windows 8.1) for MS OS
+	// 2.0.
 	MSOS20Windows81 uint32 = 0x06030000
 
 	// Vendor request wIndex values for MS OS 2.0.
@@ -90,7 +91,9 @@ func (c MSOS20PlatformCapability) MarshalTo(dst []byte) Code {
 
 // DecodeMSOS20PlatformCapability decodes a 28-byte MS OS 2.0 Platform
 // Capability descriptor from src.
-func DecodeMSOS20PlatformCapability(src []byte) (MSOS20PlatformCapability, Code) {
+func DecodeMSOS20PlatformCapability(
+	src []byte,
+) (MSOS20PlatformCapability, Code) {
 	if c := checkDescriptor(src, 28, DescriptorDeviceCapability); c != OK {
 		return MSOS20PlatformCapability{}, c
 	}
@@ -233,17 +236,38 @@ func encodeUTF16LENUL(dst []byte, s string) int {
 
 // MarshalMSOS20FunctionSubset writes an MS OS 2.0 Function Subset header
 // followed by its feature descriptors into dst.
-func MarshalMSOS20FunctionSubset(dst []byte, firstInterface uint8, features ...[]byte) (int, Code) {
-	return marshalMSOS20Subset(dst, MSOS20SubsetHeaderFunction, firstInterface, features...)
+func MarshalMSOS20FunctionSubset(
+	dst []byte,
+	firstInterface uint8,
+	features ...[]byte,
+) (int, Code) {
+	return marshalMSOS20Subset(
+		dst,
+		MSOS20SubsetHeaderFunction,
+		firstInterface,
+		features...)
 }
 
 // MarshalMSOS20ConfigSubset writes an MS OS 2.0 Configuration Subset header
 // followed by its child descriptors into dst.
-func MarshalMSOS20ConfigSubset(dst []byte, configIndex uint8, children ...[]byte) (int, Code) {
-	return marshalMSOS20Subset(dst, MSOS20SubsetHeaderConfiguration, configIndex, children...)
+func MarshalMSOS20ConfigSubset(
+	dst []byte,
+	configIndex uint8,
+	children ...[]byte,
+) (int, Code) {
+	return marshalMSOS20Subset(
+		dst,
+		MSOS20SubsetHeaderConfiguration,
+		configIndex,
+		children...)
 }
 
-func marshalMSOS20Subset(dst []byte, descType uint16, index uint8, children ...[]byte) (int, Code) {
+func marshalMSOS20Subset(
+	dst []byte,
+	descType uint16,
+	index uint8,
+	children ...[]byte,
+) (int, Code) {
 	total := 8
 	for _, child := range children {
 		if len(child) < 4 {
@@ -273,7 +297,11 @@ func marshalMSOS20Subset(dst []byte, descType uint16, index uint8, children ...[
 // MarshalMSOS20DescriptorSet writes a complete MS OS 2.0 Descriptor Set
 // (10-byte set header followed by children) into dst. A zero windowsVersion
 // defaults to [MSOS20Windows81].
-func MarshalMSOS20DescriptorSet(dst []byte, windowsVersion uint32, children ...[]byte) (int, Code) {
+func MarshalMSOS20DescriptorSet(
+	dst []byte,
+	windowsVersion uint32,
+	children ...[]byte,
+) (int, Code) {
 	total := 10
 	for _, child := range children {
 		if len(child) < 4 {

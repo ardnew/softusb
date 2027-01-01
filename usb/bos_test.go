@@ -14,7 +14,12 @@ func TestWebUSBBOSRoundTripAndValidation(t *testing.T) {
 	}
 	gotCap, c := DecodeWebUSBPlatformCapability(capBuf[:])
 	if c != OK || gotCap != wantCap {
-		t.Fatalf("DecodeWebUSBPlatformCapability = (%+v, %v), want (%+v, OK)", gotCap, c, wantCap)
+		t.Fatalf(
+			"DecodeWebUSBPlatformCapability = (%+v, %v), want (%+v, OK)",
+			gotCap,
+			c,
+			wantCap,
+		)
 	}
 
 	var bosBuf [29]byte
@@ -41,7 +46,10 @@ func TestWebUSBBOSRoundTripAndValidation(t *testing.T) {
 	badCap := capBuf
 	badCap[4] ^= 0xff
 	if _, c := DecodeWebUSBPlatformCapability(badCap[:]); c != Malformed {
-		t.Fatalf("DecodeWebUSBPlatformCapability bad UUID = %v, want Malformed", c)
+		t.Fatalf(
+			"DecodeWebUSBPlatformCapability bad UUID = %v, want Malformed",
+			c,
+		)
 	}
 }
 
@@ -55,7 +63,11 @@ func TestWebUSBURLRoundTrip(t *testing.T) {
 	if c != OK || scheme != WebUSBSchemeHTTPS || url != "example.com/softusb" {
 		t.Fatalf("DecodeWebUSBURL = (%d, %q, %v)", scheme, url, c)
 	}
-	if _, c := EncodeWebUSBURL(buf[:5], WebUSBSchemeHTTPS, "example.com/softusb"); c != ShortBuffer {
+	if _, c := EncodeWebUSBURL(
+		buf[:5],
+		WebUSBSchemeHTTPS,
+		"example.com/softusb",
+	); c != ShortBuffer {
 		t.Fatalf("EncodeWebUSBURL short buffer = %v, want ShortBuffer", c)
 	}
 	if _, c := EncodeWebUSBURL(buf[:], 99, "example.com"); c != Malformed {
@@ -65,7 +77,9 @@ func TestWebUSBURLRoundTrip(t *testing.T) {
 
 func TestImageValidateBOSRequiresUSB201(t *testing.T) {
 	var capBuf [24]byte
-	if c := (WebUSBPlatformCapability{VendorCode: 1}).MarshalTo(capBuf[:]); c != OK {
+	if c := (WebUSBPlatformCapability{VendorCode: 1}).MarshalTo(
+		capBuf[:],
+	); c != OK {
 		t.Fatalf("MarshalTo: %v", c)
 	}
 	var bosBuf [29]byte
@@ -89,7 +103,10 @@ func TestImageValidateBOSRequiresUSB201(t *testing.T) {
 		BOS:            bosBuf[:n],
 	}
 	if c := img.Validate(); c != Malformed {
-		t.Fatalf("Image.Validate with bcdUSB=0x0200 and BOS = %v, want Malformed", c)
+		t.Fatalf(
+			"Image.Validate with bcdUSB=0x0200 and BOS = %v, want Malformed",
+			c,
+		)
 	}
 
 	dev201 := append([]byte(nil), dev...)

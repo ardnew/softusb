@@ -294,11 +294,12 @@ func (p *Pool) Begin(
 	return token, OK
 }
 
-// ResolveSubmit records the native submission decision exactly once. Rejection
-// without an early native event releases the reservation without a completion.
-// If a callback or retirement contradicts rejection, the pool faults; storage
-// is
-// quarantined until Retire proves native access/copyback has ended.
+// ResolveSubmit records the native submission decision exactly once.
+// Rejection without an early native event releases the reservation without a
+// completion.
+//
+// If a callback or retirement contradicts rejection, the pool faults.
+// Storage is quarantined until Retire proves native access/copyback has ended.
 func (p *Pool) ResolveSubmit(token Token, accepted bool) Code {
 	slot, code := p.slot(token)
 	if code != OK {
@@ -326,12 +327,13 @@ func (p *Pool) ResolveSubmit(token Token, accepted bool) Code {
 	return OK
 }
 
-// Record records a native terminal outcome. It may arrive while submission is
-// still Submitting, but remains invisible until acceptance and native
-// retirement are both known. Packet outcomes are copied into the reservation
-// made by Begin.
-// A duplicate or malformed native record is an [AdapterFault] and never replaces
-// the first recorded outcome.
+// Record records a native terminal outcome.
+// It may arrive while submission is still Submitting, but remains invisible
+// until acceptance and native retirement are both known.
+// Packet outcomes are copied into the reservation made by Begin.
+//
+// A duplicate or malformed native record is an [AdapterFault] and never
+// replaces the first recorded outcome.
 func (p *Pool) Record(token Token, result Result) Code {
 	slot, code := p.slot(token)
 	if code != OK {
@@ -425,11 +427,12 @@ func (p *Pool) Retire(token Token) Code {
 	return OK
 }
 
-// Cancel requests that the adapter stop this request. It only sets a flag; it
-// neither reports completion nor releases any lease. Once Record has happened,
-// cancellation is too late to ask native code to stop. The native result
-// remains
-// authoritative if normal completion races cancellation.
+// Cancel requests that the adapter stop this request.
+// It only sets a flag; it neither reports completion nor releases any lease.
+//
+// Once Record has happened, it is too late for cancellation to stop.
+// The native result remains authoritative if normal completion races
+// cancellation.
 func (p *Pool) Cancel(token Token) Code {
 	slot, code := p.slot(token)
 	if code != OK {

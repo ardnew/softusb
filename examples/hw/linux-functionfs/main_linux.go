@@ -1,9 +1,10 @@
 //go:build linux && (amd64 || arm64 || arm)
 
-// echo services a caller-owned vendor-interface FunctionFS mount. The
-// deployment owner binds/unbinds it. CDC is not advertised: the pinned
-// FunctionFS ABI cannot
-// register CDC functional descriptors or relocate IAD interface references.
+// echo services a caller-owned vendor-interface FunctionFS mount.
+// The deployment owner binds/unbinds it.
+//
+// CDC is not advertised: the pinned FunctionFS ABI cannot register CDC
+// functional descriptors or relocate IAD interface references.
 package main
 
 import (

@@ -175,7 +175,11 @@ func TestInquirySupportedVPDAndReportLUNs(t *testing.T) {
 		[]byte{opReportLUNs, 0, 1, 0, 0, 0, 0, 0, 0, 24, 0, 0},
 	)
 	if status != bot.Passed || len(wellKnown) != 8 || wellKnown[3] != 0 {
-		t.Fatalf("REPORT LUNS well-known: status=%v data=% x", status, wellKnown)
+		t.Fatalf(
+			"REPORT LUNS well-known: status=%v data=% x",
+			status,
+			wellKnown,
+		)
 	}
 	if status := runNoData(
 		t,

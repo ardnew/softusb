@@ -36,8 +36,10 @@ const (
 
 // Capabilities describe native expressiveness, not current claims or
 // permission.
-// All bounds are explicit: zero capacity supports no such resources. Masks use
-// 1<<Speed and 1<<[TransferType]. [Admission] never activates a native endpoint.
+// All bounds are explicit: zero capacity supports no such resources.
+//
+// Masks use 1<<Speed and 1<<[TransferType].
+// [Admission] never activates a native endpoint.
 type Capabilities struct {
 	Mode              Mode
 	Speeds            uint8

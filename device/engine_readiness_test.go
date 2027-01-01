@@ -126,8 +126,8 @@ func TestOUTProcessingBudgetExcludesHostWaitAndIncludesFinalStatus(
 		t.Fatal(packet, code)
 	}
 	// Two seconds have been spent preparing OUT packets. Status has the
-	// remaining
-	// three seconds, not the unrelated 50 ms budget for IN/no-data requests.
+	// remaining three seconds, not the unrelated 50 ms budget for IN/no-data
+	// requests.
 	if code = e.Ready(packet.Token, 22999999); code != usb.OK {
 		t.Fatalf("remaining OUT processing budget: %v", code)
 	}

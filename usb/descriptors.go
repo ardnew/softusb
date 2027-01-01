@@ -157,8 +157,8 @@ func DecodeDeviceQualifierDescriptor(
 }
 
 // ValidateDeviceDescriptor checks the speed-specific EP0 packet size and
-// requires
-// at least one configuration. It does not inspect configuration references.
+// requires at least one configuration.
+// It does not inspect configuration references.
 func ValidateDeviceDescriptor(d DeviceDescriptor, speed Speed) Code {
 	if d.NumConfigurations == 0 {
 		return Malformed
@@ -167,8 +167,8 @@ func ValidateDeviceDescriptor(d DeviceDescriptor, speed Speed) Code {
 }
 
 // ValidateDeviceQualifierDescriptor validates a USB2 qualifier for its
-// represented
-// speed. Qualifiers are not valid for Low-Speed devices.
+// represented speed.
+// Qualifiers are not valid for Low-Speed devices.
 func ValidateDeviceQualifierDescriptor(
 	d DeviceQualifierDescriptor,
 	speed Speed,
@@ -824,8 +824,7 @@ func validateEndpoint(e EndpointDescriptor, speed Speed, alternate uint8) Code {
 		return Malformed
 	}
 	// Isochronous has only sync/usage bits; interrupt/bulk/control reserved
-	// bits
-	// are checked separately below.
+	// bits are checked separately below.
 	switch t {
 	case Control, Bulk:
 		if e.Attributes&0xfc != 0 {
