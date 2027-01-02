@@ -45,7 +45,7 @@ func newSession(owner *Host, id DeviceID, attachment usb.AttachmentID, dev js.Va
 		return nil, errors.New("webusb: invalid session options or device")
 	}
 	s := &Session{owner: owner, id: id, attachment: attachment, device: dev, config: config, maxIsoPackets: opts.MaxIsoPackets, slots: make([]transferCallback, opts.MaxTransfers), claims: make(map[host.Claim]uint8)}
-	if c := s.pool.Init(make([]usb.RequestSlot, opts.MaxTransfers), make([]usb.CompletionRecord, opts.MaxTransfers), make([]usb.PacketResult, opts.MaxTransfers*opts.MaxIsoPackets), uint32(opts.MaxTransfers), maxPayload(opts.MaxTransfers)); c != usb.OK {
+	if c := s.pool.Init(make([]usb.RequestSlot, opts.MaxTransfers), make([]usb.CompletionRecord, opts.MaxTransfers), make([]usb.PacketResult, opts.MaxTransfers*opts.MaxIsoPackets), maxNativeUnits(opts.MaxTransfers, opts.MaxIsoPackets), maxPayload(opts.MaxTransfers)); c != usb.OK {
 		return nil, codeError(c)
 	}
 	s.events = internal.NewEventQueue(opts.MaxTransfers)
@@ -53,11 +53,20 @@ func newSession(owner *Host, id DeviceID, attachment usb.AttachmentID, dev js.Va
 	return s, nil
 }
 
-func maxPayload(n int) uint32 {
-	if uint64(n) > uint64(^uint32(0))/65535 {
+func maxNativeUnits(transfers, isoPackets int) uint32 {
+	per := uint64(1 + isoPackets)
+	total := uint64(transfers) * per
+	if total > uint64(^uint32(0)) {
 		return ^uint32(0)
 	}
-	return uint32(n * 65535)
+	return uint32(total)
+}
+
+func maxPayload(n int) uint32 {
+	if uint64(n) > uint64(^uint32(0))/65536 {
+		return ^uint32(0)
+	}
+	return uint32(n * 65536)
 }
 func (s *Session) Runtime() *host.Runtime                    { return &s.runtime }
 func (s *Session) Attachment() usb.AttachmentID              { return s.attachment }
@@ -100,21 +109,24 @@ func (s *Session) ReleaseInterface(claim host.Claim) error {
 	return nil
 }
 
-func (s *Session) SelectAlternate(claim host.Claim, alternate uint8) error {
+func (s *Session) SelectAlternate(claim host.Claim, alternate uint8) (host.Claim, error) {
 	if s.closed {
-		return codeError(usb.InvalidState)
+		return host.Claim{}, codeError(usb.InvalidState)
 	}
 	number, ok := s.claims[claim]
 	if !ok {
-		return codeError(usb.Stale)
+		return host.Claim{}, codeError(usb.Stale)
 	}
 	if err := invokePromise(s.device.Call("selectAlternateInterface", int(number), int(alternate))); err != nil {
-		return err
+		return host.Claim{}, err
 	}
-	if _, c := s.owner.state.ObserveAlternate(claim, s.config, alternate); c != usb.OK {
-		return codeError(c)
+	next, c := s.owner.state.ObserveAlternate(claim, s.config, alternate)
+	if c != usb.OK {
+		return host.Claim{}, codeError(c)
 	}
-	return nil
+	delete(s.claims, claim)
+	s.claims[next] = number
+	return next, nil
 }
 
 func (s *Session) BindEndpoint(claim host.Claim, address usb.EndpointAddress) (usb.EndpointID, error) {

@@ -75,6 +75,14 @@ func bytesToJS(src []byte) js.Value {
 	return array
 }
 
+func intsToJS(src []int) js.Value {
+	arr := js.Global().Get("Array").New(len(src))
+	for i, v := range src {
+		arr.SetIndex(i, v)
+	}
+	return arr
+}
+
 func dataViewToBytes(dst []byte, view js.Value) int {
 	if view.IsUndefined() || view.IsNull() || len(dst) == 0 {
 		return 0

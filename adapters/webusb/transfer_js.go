@@ -3,10 +3,11 @@
 package webusb
 
 import (
+	"syscall/js"
+
 	"github.com/ardnew/softusb/adapters/webusb/internal"
 	"github.com/ardnew/softusb/host"
 	"github.com/ardnew/softusb/usb"
-	"syscall/js"
 )
 
 var _ host.Driver = (*Session)(nil)
@@ -50,19 +51,39 @@ func (s *Session) Submit(token usb.Token, endpoint usb.EndpointID, buffer []byte
 			return nil
 		}
 		result := args[0]
-		status, cause := internal.TransferStatus(result.Get("status").String())
+		var status usb.Code
+		var cause int64
 		var packetsResult []usb.PacketResult
-		if packets > 0 {
-			packetsResult = readIsoPackets(result, packets)
-		}
 		bytes := 0
-		if endpoint.Address.Direction() == usb.In {
-			bytes = dataViewToBytes(buffer, result.Get("data"))
-			if result.Get("data").Get("byteLength").Int() > len(buffer) {
-				status, cause = usb.Malformed, internal.CauseBabble
+		if packets > 0 {
+			status = usb.OK
+			packetsResult = readIsoPackets(result, packets, endpoint.Address.Direction() == usb.In)
+			if endpoint.Address.Direction() == usb.In {
+				data := result.Get("data")
+				if data.Truthy() {
+					bytes = dataViewToBytes(buffer, data)
+					if data.Get("byteLength").Int() > len(buffer) {
+						status, cause = usb.Malformed, internal.CauseBabble
+					}
+				}
+			} else {
+				for _, p := range packetsResult {
+					bytes += p.Bytes
+				}
 			}
 		} else {
-			bytes = result.Get("bytesWritten").Int()
+			status, cause = internal.TransferStatus(result.Get("status").String())
+			if endpoint.Address.Direction() == usb.In {
+				data := result.Get("data")
+				if data.Truthy() {
+					bytes = dataViewToBytes(buffer, data)
+					if data.Get("byteLength").Int() > len(buffer) {
+						status, cause = usb.Malformed, internal.CauseBabble
+					}
+				}
+			} else {
+				bytes = result.Get("bytesWritten").Int()
+			}
 		}
 		s.finish(token.Slot, status, cause, bytes, packetsResult)
 		return nil
@@ -86,10 +107,11 @@ func (s *Session) Submit(token usb.Token, endpoint usb.EndpointID, buffer []byte
 			cb.reject.Release()
 			return code
 		}
+		jsLengths := intsToJS(lengths)
 		if endpoint.Address.Direction() == usb.In {
-			promise = s.device.Call("isochronousTransferIn", address, lengths)
+			promise = s.device.Call("isochronousTransferIn", address, jsLengths)
 		} else {
-			promise = s.device.Call("isochronousTransferOut", address, bytesToJS(buffer), lengths)
+			promise = s.device.Call("isochronousTransferOut", address, bytesToJS(buffer), jsLengths)
 		}
 	} else if endpoint.Address.Direction() == usb.In {
 		promise = s.device.Call("transferIn", address, len(buffer))
@@ -121,15 +143,22 @@ func (s *Session) finish(slot uint32, status usb.Code, cause int64, bytes int, p
 
 func (s *Session) Cancel(usb.Token) usb.Code { return usb.Unsupported }
 
-func readIsoPackets(result js.Value, count int) []usb.PacketResult {
+func readIsoPackets(result js.Value, count int, in bool) []usb.PacketResult {
 	out := make([]usb.PacketResult, count)
 	packets := result.Get("packets")
+	if !packets.Truthy() {
+		return out
+	}
 	for i := 0; i < count && i < packets.Length(); i++ {
 		p := packets.Index(i)
 		status, cause := internal.TransferStatus(p.Get("status").String())
-		bytes := p.Get("bytesWritten").Int()
-		if n := p.Get("bytesReceived").Int(); n > 0 {
-			bytes = n
+		bytes := 0
+		if in {
+			if d := p.Get("data"); d.Truthy() {
+				bytes = d.Get("byteLength").Int()
+			}
+		} else {
+			bytes = p.Get("bytesWritten").Int()
 		}
 		out[i] = usb.PacketResult{Bytes: bytes, Status: status, Cause: cause}
 	}

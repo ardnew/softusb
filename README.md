@@ -32,8 +32,10 @@ See [Go Reference](https://pkg.go.dev/github.com/ardnew/softusb) for API documen
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | [cmd/usbtopo](examples/cmd/usbtopo/README.md)                 | Cross-platform read-only USB topology tree (`lsusb -t` / `-v`) and descriptor linter.     |
 | [webtopo](adapters/webusb/examples/webtopo/README.md)         | Browser WebUSB descriptor inspector, BOS/WebUSB/MS OS 2.0 decoder, and compliance linter. |
+| [webbench](adapters/webusb/examples/webbench/README.md)       | Browser WebUSB pipelined Bulk/ISO throughput benchmarker (`usb.Pool` + `host.Stream`).    |
 | [hw](examples/hw/README.md)                                   | Hardware verification harnesses overview.                                                 |
 | [hw/cynthion](examples/hw/cynthion/README.md)                 | Physical Linux host tests against Cynthion / Facedancer and volatile LUNA ISO bitstreams. |
+| [hw/rp2040-bench](examples/hw/rp2040-bench/README.md)         | TinyGo RP2040 Bulk + ISO USB 2.01 benchmark device powered by `softusb/device.Engine`.    |
 | [hw/linux-functionfs](examples/hw/linux-functionfs/README.md) | Linux FunctionFS USB device-side example and host test.                                   |
 | [hw/macos-iousbhost](examples/hw/macos-iousbhost/README.md)   | macOS `IOUSBHost` managed-host example.                                                   |
 | [hw/windows-winusb](examples/hw/windows-winusb/README.md)     | Windows WinUSB managed-host example.                                                      |

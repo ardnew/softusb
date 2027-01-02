@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>webbench — softusb WebUSB Pipelined Throughput Benchmarker</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: #0b1020; color: #e2e8f0;
+      margin: 0; padding: 1.5rem; max-width: 980px; margin-inline: auto;
+    }
+    h1 { font-size: 1.35rem; margin: 0 0 .25rem; }
+    .sub { color: #94a3b8; font-size: .88rem; margin: 0 0 1rem; }
+    .panel {
+      background: #131b31; border: 1px solid #24304d; border-radius: 10px;
+      padding: .9rem 1rem; margin-bottom: 1rem;
+      display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: flex-end;
+    }
+    label { display: flex; flex-direction: column; gap: .25rem; font-size: .78rem; color: #94a3b8; }
+    input, select, button {
+      background: #0b1020; color: #e2e8f0; border: 1px solid #334155;
+      border-radius: 6px; padding: .42rem .6rem; font-size: .88rem;
+    }
+    input[type="range"] { padding: 0; width: 130px; }
+    button { background: #2563eb; border-color: #3b82f6; font-weight: 600; cursor: pointer; }
+    button.stop { background: #b91c1c; border-color: #ef4444; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    #status { font-size: .86rem; color: #93c5fd; margin-bottom: .5rem; }
+    #status.err { color: #fca5a5; }
+    #device-info { font-size: .84rem; color: #cbd5e1; margin-bottom: .9rem; font-family: ui-monospace, monospace; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+    .kpi { background: #131b31; border: 1px solid #24304d; border-radius: 10px; padding: .8rem 1rem; }
+    .kpi-lbl { font-size: .75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .04em; }
+    .kpi-val { font-size: 1.45rem; font-weight: 700; margin: .2rem 0; font-family: ui-monospace, monospace; }
+    .kpi-sub { font-size: .78rem; color: #94a3b8; font-family: ui-monospace, monospace; }
+    .card { background: #131b31; border: 1px solid #24304d; border-radius: 10px; padding: .9rem 1rem; margin-bottom: 1rem; }
+    .card h3 { margin: 0 0 .6rem; font-size: .92rem; color: #cbd5e1; }
+    .spark { width: 100%; height: 96px; background: #0b1020; border-radius: 6px; display: block; }
+    .hist { display: flex; flex-direction: column; gap: .35rem; font-family: ui-monospace, monospace; font-size: .8rem; }
+    .hist-row { display: grid; grid-template-columns: 92px 1fr 120px; gap: .6rem; align-items: center; }
+    .hist-lbl { color: #94a3b8; text-align: right; }
+    .hist-track { background: #0b1020; height: 14px; border-radius: 4px; overflow: hidden; }
+    .hist-bar { display: block; height: 100%; background: linear-gradient(90deg, #3b82f6, #38bdf8); }
+    .hist-val { color: #cbd5e1; }
+    .muted { color: #64748b; font-size: .84rem; }
+  </style>
+</head>
+<body>
+  <h1>webbench — Pipelined Bulk / ISO Throughput Benchmarker</h1>
+  <p class="sub">Powered by <code>softusb</code> (<code>usb.Pool</code> + <code>host.Stream</code>) in TinyGo Wasm over WebUSB.</p>
+
+  <div class="panel">
+    <label>VID filter (hex)
+      <input id="vid" type="text" placeholder="1209" value="1209" style="width:84px" />
+    </label>
+    <button id="pair">Pair Device</button>
+
+    <label>Endpoint / Mode
+      <select id="mode" style="min-width:250px"></select>
+    </label>
+
+    <label>Queue Depth: <span id="qd-val">8</span>
+      <input id="qd" type="range" min="1" max="16" value="8" />
+    </label>
+
+    <label>Payload Size
+      <select id="payload">
+        <option value="64">64 B</option>
+        <option value="256">256 B</option>
+        <option value="512">512 B</option>
+        <option value="1024">1 KB</option>
+        <option value="4096" selected>4 KB</option>
+        <option value="16384">16 KB</option>
+        <option value="32768">32 KB</option>
+        <option value="65536">64 KB</option>
+      </select>
+    </label>
+
+    <label>Duration
+      <select id="duration">
+        <option value="5" selected>5 s</option>
+        <option value="10">10 s</option>
+        <option value="30">30 s</option>
+        <option value="0">Continuous</option>
+      </select>
+    </label>
+
+    <button id="start" disabled>Start</button>
+    <button id="stop" class="stop" disabled>Stop</button>
+  </div>
+
+  <div id="status">Loading Wasm…</div>
+  <div id="device-info"></div>
+  <div id="dash"></div>
+
+  <script src="wasm_exec.js"></script>
+  <script>
+    const go = new Go();
+    WebAssembly.instantiateStreaming(fetch("webbench.wasm"), go.importObject)
+      .then(res => go.run(res.instance))
+      .catch(err => {
+        const el = document.getElementById("status");
+        el.textContent = "Failed to load webbench.wasm: " + err;
+        el.classList.add("err");
+      });
+  </script>
+</body>
+</html>
